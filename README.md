@@ -4,7 +4,7 @@ Web thử nghiệm của nhóm sinh viên lớp 26CT111 (5 thành viên).
 Web mua bán nhỏ và diễn đàn, chạy trên InfinityFree bằng PHP và MySQL.
 
 **Giảng viên hướng dẫn:** Cô Thu Trang
-**Môn học:** (điền tên môn)
+**Môn học:** Phần Mềm Mã Nguồn Mở
 
 ---
 
