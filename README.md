@@ -35,24 +35,24 @@ Chức năng của file này: (điền mô tả ngắn)
 
 | STT | Họ tên | Tài khoản GitHub | Nhiệm vụ | Nhánh |
 |---|---|---|---|---|
-| 1 | Trần Kiến Quốc (trưởng nhóm) | @Tran-Kien-Quoc | Giao diện chính, gộp code, đưa web lên hosting | main |
-| 2 | (điền tên) | (điền @github) | Đăng nhập, đăng ký, quản lý tài khoản | feature/auth |
-| 3 | (điền tên) | (điền @github) | Shop, giỏ hàng, đăng bán sản phẩm | feature/shop |
-| 4 | (điền tên) | (điền @github) | Diễn đàn, bình luận, chat riêng | feature/forum |
-| 5 | (điền tên) | (điền @github) | Chat bot AI | feature/bot |
+| 1 | Trần Kiến Quốc | @Tran-Kien-Quoc | Giao diện chính, gộp code, đưa web lên hosting | main |
+| 2 | Vũ Nguyễn Thiên Lâm | (điền @github) | Đăng nhập, đăng ký, quản lý tài khoản | feature/auth |
+| 3 | Nguyễn Trần Gia Bảo | (điền @github) | Shop, giỏ hàng, đăng bán sản phẩm | feature/shop |
+| 4 | Đoàn Trúc Như | (điền @github) | Diễn đàn, bình luận, chat riêng | feature/forum |
+| 5 | Nguyễn Vũ Minh Quân | (điền @github) | Chat bot AI | feature/bot |
 
 ---
 
 ## 3. Chi tiết cách làm từng nhiệm vụ
 
-### Thành viên 1 — Trưởng nhóm (Trần Kiến Quốc)
+### (Quốc)
 - Giữ file `index.html` làm giao diện gốc, không để ai sửa layout.
 - Tạo file `db.php` (kết nối database) và `config.php` (mật khẩu thật, KHÔNG up lên GitHub).
 - Tạo file `config.example.php` mẫu, có các dòng trống để người khác biết cần điền gì.
 - Nhận Pull Request từ 4 người, kiểm tra, rồi bấm **Merge** vào `main`.
 - Sau khi merge xong, tải code từ `main` và up lên InfinityFree.
 
-### Thành viên 2 — Đăng nhập, đăng ký (file `auth.php`)
+### "Lâm" — Đăng nhập, đăng ký (file `auth.php`)
 1. Chuyển nhánh: `git checkout feature/auth`
 2. Viết trang đăng ký: nhập tên, mật khẩu, lưu vào bảng `users`.
 3. Viết trang đăng nhập: kiểm tra mật khẩu trong database (không kiểm tra trong JavaScript).
@@ -60,7 +60,7 @@ Chức năng của file này: (điền mô tả ngắn)
 5. Viết chức năng đăng xuất: `session_destroy()`.
 6. Xong việc: đẩy code lên nhánh và tạo Pull Request về `main`.
 
-### Thành viên 3 — Shop và giỏ hàng (file `shop.php`)
+### "Bảo" — Shop và giỏ hàng (file `shop.php`)
 1. Chuyển nhánh: `git checkout feature/shop`
 2. Hiển thị danh sách sản phẩm lấy từ bảng `products`.
 3. Viết form đăng bán sản phẩm: tên, giá, ảnh (lưu vào `image_data`).
@@ -68,7 +68,7 @@ Chức năng của file này: (điền mô tả ngắn)
 5. Trang giỏ hàng hiển thị các dòng trong `cart_items` của người đang đăng nhập.
 6. Xong việc: đẩy code lên nhánh và tạo Pull Request về `main`.
 
-### Thành viên 4 — Diễn đàn và chat riêng (file `forum.php`)
+### "Như" — Diễn đàn và chat riêng (file `forum.php`)
 1. Chuyển nhánh: `git checkout feature/forum`
 2. Hiển thị danh sách chủ đề từ bảng `forum_topics`.
 3. Form tạo chủ đề mới: tiêu đề, nội dung, ảnh.
@@ -76,7 +76,7 @@ Chức năng của file này: (điền mô tả ngắn)
 5. Chat riêng giữa hai người lưu vào bảng `private_messages`.
 6. Xong việc: đẩy code lên nhánh và tạo Pull Request về `main`.
 
-### Thành viên 5 — Chat bot AI (file `bot.php`)
+### "Quân" — Chat bot AI (file `bot.php`)
 1. Chuyển nhánh: `git checkout feature/bot`
 2. Lấy khóa API AI từ `config.php`, không ghi khóa trong code.
 3. Viết hàm gửi câu hỏi từ người dùng tới API AI, rồi trả câu trả lời về trang.
