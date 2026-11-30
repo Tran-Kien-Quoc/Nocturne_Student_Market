@@ -1,0 +1,1643 @@
+<!DOCTYPE html><html lang="vi" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nocturne Student Market — Trang Chủ</title>
+  <link rel="icon" type="image/png" href="favicon_cat.png">
+  <link rel="shortcut icon" type="image/png" href="favicon_cat.png">
+  <link rel="apple-touch-icon" href="favicon_cat.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-glow-cyan': '#00F5FF',
+        'accent-glow-violet': '#C084FC',
+        'accent-glow-rose': '#FB7185',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'light-primary': '#00668A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#38BDF8',
+        'light-on-primary-container': '#004965',
+        'light-secondary': '#3B6379',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDE5FF',
+        'light-on-secondary-container': '#40677E',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1A02B',
+        'light-on-tertiary-container': '#613B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#171C20',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#D6DBDF',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4F9',
+        'light-surface-container': '#EAEEF3',
+        'light-surface-container-high': '#E4E9EE',
+        'light-surface-container-highest': '#DEE3E8',
+        'light-on-surface': '#171C20',
+        'light-surface-variant': '#D9E4ED',
+        'light-on-surface-variant': '#3E484F',
+        'light-outline': '#6E7980',
+        'light-outline-variant': '#BDC8D1',
+        'light-inverse-surface': '#2C3135',
+        'light-inverse-on-surface': '#EDF1F6',
+        'light-inverse-primary': '#7BD0FF',
+        'dark-primary': '#00F5FF',
+        'dark-on-primary': '#002226',
+        'dark-primary-container': '#00D8E6',
+        'dark-on-primary-container': '#00161A',
+        'dark-secondary': '#F472B6',
+        'dark-on-secondary': '#3B001E',
+        'dark-secondary-container': '#4A1032',
+        'dark-on-secondary-container': '#FFD6EA',
+        'dark-tertiary': '#FDE047',
+        'dark-on-tertiary': '#261E00',
+        'dark-tertiary-container': '#EAB308',
+        'dark-on-tertiary-container': '#1F1800',
+        'dark-error': '#FF6B81',
+        'dark-on-error': '#3B000A',
+        'dark-error-container': '#7F0019',
+        'dark-on-error-container': '#FFD6DC',
+        'dark-background': '#000000',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#000000',
+        'dark-surface-dim': '#000000',
+        'dark-surface-bright': '#18181F',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#06060A',
+        'dark-surface-container': '#0A0B10',
+        'dark-surface-container-high': '#12141D',
+        'dark-surface-container-highest': '#1A1D29',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E2230',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#272C3D',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#000000',
+        'dark-inverse-primary': '#00668A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'hover-glow': '180ms',
+        'dropdown-open': '220ms',
+        'page-reveal': '2000ms',
+      },
+      transitionDelay: {
+        'hover-glow': '0ms',
+        'dropdown-open': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'dropdown-open': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'page-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    [contenteditable][data-placeholder]:empty::before {
+      content: attr(data-placeholder);
+      color: #6b7280;
+      pointer-events: none;
+    }
+
+    /* Drifting mist/vapor layer passing across the window (GPU transform+opacity only, zero blur filter) */
+    #drifting-mist-veil {
+      background:
+        radial-gradient(ellipse 48% 64% at 50% 50%, rgba(195, 225, 255, 0.14) 0%, rgba(140, 190, 235, 0.06) 44%, rgba(10, 18, 28, 0) 76%);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    @keyframes mistDriftLTR {
+      0% { transform: translateX(-65%) scale(0.96); opacity: 0; }
+      22% { opacity: 0.75; }
+      55% { opacity: 0.58; }
+      100% { transform: translateX(65%) scale(1.06); opacity: 0; }
+    }
+
+    @keyframes mistDriftRTL {
+      0% { transform: translateX(65%) scale(0.96); opacity: 0; }
+      22% { opacity: 0.75; }
+      55% { opacity: 0.58; }
+      100% { transform: translateX(-65%) scale(1.06); opacity: 0; }
+    }
+
+    .mist-drift-ltr {
+      animation: mistDriftLTR 6800ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .mist-drift-rtl {
+      animation: mistDriftRTL 6800ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    /* Subtle dark scrim so neon foreground text stays crisp over the blurred rainy window */
+    .window-mist-layer {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(2, 6, 14, 0.64) 0%, rgba(2, 5, 12, 0.74) 100%);
+    }
+
+    /* Uniform, strong circular/radial neon glow across ALL text and icons (static for zero repaint lag) */
+    .material-symbols-outlined {
+      overflow: visible !important;
+      filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.8));
+    }
+
+    .bg-dark-primary .material-symbols-outlined {
+      filter: none !important;
+    }
+
+    #floating-stage p,
+    #floating-stage h1,
+    #floating-stage h2,
+    #floating-stage h3,
+    #floating-stage label span,
+    #floating-stage button span,
+    header button span,
+    header li span {
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.32),
+        0 0 12px rgba(0, 245, 255, 0.42);
+    }
+
+    /* Solid dark-on-primary button text stays crisp inside bright cyan pill */
+    .bg-dark-primary span {
+      text-shadow: none !important;
+    }
+
+    .glow-text {
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.38),
+        0 0 12px rgba(0, 245, 255, 0.48) !important;
+      transition: color 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glow-text:hover {
+      text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.65),
+        0 0 16px rgba(0, 245, 255, 0.72) !important;
+    }
+
+    h1.glow-text, h2.glow-text {
+      text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.48),
+        0 0 14px rgba(0, 245, 255, 0.54),
+        0 0 26px rgba(192, 132, 252, 0.24) !important;
+    }
+
+    .glow-violet {
+      text-shadow:
+        0 0 4px rgba(245, 235, 255, 0.42),
+        0 0 12px rgba(192, 132, 252, 0.52) !important;
+    }
+    .glow-pink {
+      text-shadow:
+        0 0 4px rgba(255, 235, 245, 0.44),
+        0 0 12px rgba(244, 114, 182, 0.52) !important;
+    }
+    .glow-emerald {
+      text-shadow:
+        0 0 4px rgba(220, 255, 240, 0.42),
+        0 0 12px rgba(52, 211, 153, 0.5) !important;
+    }
+    .glow-gold {
+      text-shadow:
+        0 0 4px rgba(254, 249, 195, 0.44),
+        0 0 12px rgba(253, 224, 71, 0.52) !important;
+    }
+
+    .admin-glow-badge {
+      text-shadow:
+        0 0 4px rgba(254, 249, 195, 0.48),
+        0 0 12px rgba(253, 224, 71, 0.56) !important;
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.3);
+    }
+
+    @media (max-width: 767px) {
+      .text-display-lg {
+        font-size: 2rem !important;
+        line-height: 1.18 !important;
+        overflow-wrap: break-word;
+      }
+      #floating-stage p,
+      #floating-stage label span,
+      #floating-stage button span {
+        text-shadow: 0 0 8px rgba(0, 245, 255, 0.28);
+      }
+    }
+
+    /* Page transition: bright flash -> dark sweep -> 2s slow fade in (opacity + transform only) */
+    @keyframes flashDarkSweep {
+      0% { opacity: 0; }
+      12% { opacity: 0.28; background-color: rgba(222, 227, 232, 0.9); }
+      38% { opacity: 0.96; background-color: rgba(10, 15, 18, 0.98); }
+      100% { opacity: 0; background-color: rgba(10, 15, 18, 0); }
+    }
+
+    @keyframes contentSlowReveal {
+      0% { opacity: 0; transform: translateY(10px) scale(0.992); }
+      30% { opacity: 0.14; }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .transition-veil-active {
+      animation: flashDarkSweep 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-reveal-active {
+      animation: contentSlowReveal 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary/30 selection:text-dark-primary">
+  <!-- Root wrapper using min-h-screen -->
+  <div id="app-root" class="relative min-h-[1024px] flex flex-col overflow-x-hidden bg-dark-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-screen blurred rainy window photo background across every page -->
+    <div id="window-outside-view" class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <img src="images/bg_window.jpg" alt="" class="w-full h-full object-cover object-center blur-[3px] scale-105 opacity-95">
+    </div>
+    <div class="window-mist-layer pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+    <div id="drifting-mist-veil" class="pointer-events-none fixed inset-0 z-[2]" aria-hidden="true"></div>
+
+    <!-- Transition Veil (flash -> dark sweep -> fade out) -->
+    <div id="transition-veil" class="pointer-events-none fixed inset-0 z-50 opacity-0" aria-hidden="true"></div>
+
+    <!-- Admin Screen Blur Overlay (when admin blurs a user's screen) -->
+    <div id="screen-blur-overlay" class="hidden fixed inset-0 z-40 backdrop-blur-xl bg-dark-surface-container-lowest/75 flex items-center justify-center p-gutter-lg">
+      <div class="max-w-md rounded-md bg-dark-surface-container/90 border border-dark-error/40 p-gutter-xl text-center flex flex-col gap-gutter-sm">
+        <span class="material-symbols-outlined text-[32px] text-dark-error mx-auto">blur_on</span>
+        <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Màn hình đang bị làm mờ</h2>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Quản trị viên đã tạm thời làm mờ màn hình tài khoản này. Vui lòng chờ hết thời gian hiệu lực.</p>
+        <p id="blur-countdown" class="font-mono text-mono-md text-dark-error tabular-nums" data-design-text-token="mono-md">Còn 15 giây</p>
+      </div>
+    </div>
+
+    <!-- Minimal Fixed Top Bar: ONLY Home pill on left, and Account pill on right when logged in (always pinned at top) -->
+    <header class="fixed top-0 inset-x-0 z-30 w-full px-gutter-lg py-gutter-md flex items-center justify-between pointer-events-none">
+      <!-- Left: Compact Home Button + Dropdown -->
+      <div class="relative pointer-events-auto" id="home-menu-wrapper">
+        <button id="home-trigger-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="home-dropdown-menu" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/95 border border-dark-primary/75 text-white font-label text-label-lg font-semibold shadow-[0_0_16px_rgba(0,245,255,0.28)] glow-text transition-colors duration-hover-glow ease-hover-glow hover:text-dark-primary hover:border-dark-primary hover:shadow-[0_0_22px_rgba(0,245,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Home</span>
+        </button>
+
+        <div id="home-dropdown-menu" hidden class="hidden absolute left-0 top-full pt-gutter-sm w-56">
+          <ul role="menu" class="w-full rounded-md bg-dark-surface-container-low/85 backdrop-blur-xl border border-dark-outline-variant/50 p-gutter-xs shadow-[0_16px_40px_rgba(0,0,0,0.65)] flex flex-col gap-gutter-xs">
+            <li role="menuitem" data-nav="home" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-primary cursor-pointer glow-text transition-all duration-hover-glow hover:bg-dark-surface-container-high/80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cottage</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Trang chủ</span>
+            </li>
+            <li role="menuitem" data-nav="shop" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-success cursor-pointer glow-emerald transition-all duration-hover-glow hover:bg-dark-surface-container-high/80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Shop</span>
+            </li>
+            <li role="menuitem" data-nav="forum" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-accent-glow-violet cursor-pointer glow-violet transition-all duration-hover-glow hover:bg-dark-surface-container-high/80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Diễn đàn</span>
+            </li>
+            <li role="menuitem" data-nav="about" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-secondary cursor-pointer glow-pink transition-all duration-hover-glow hover:bg-dark-surface-container-high/80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Giới thiệu</span>
+            </li>
+            <li role="menuitem" data-nav="contact" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-tertiary cursor-pointer glow-gold transition-all duration-hover-glow hover:bg-dark-surface-container-high/80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Liên hệ</span>
+            </li>
+            <li role="separator" class="my-gutter-xs border-t border-dark-outline-variant/40"></li>
+            <li id="nav-auth-item" role="menuitem" data-nav="auth" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-primary cursor-pointer glow-text transition-all duration-hover-glow hover:bg-dark-surface-container-high/80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Đăng nhập</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Blurred Account Icon Button (visible ONLY when logged in) -->
+      <div id="account-menu-wrapper" class="relative pointer-events-auto hidden">
+        <button id="account-trigger-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Menu tài khoản" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown-menu" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/55 border border-dark-outline-variant/40 text-dark-on-surface font-label text-label-lg glow-text transition-all duration-hover-glow ease-hover-glow hover:text-dark-primary hover:border-dark-primary/60 hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="header-avatar-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+          <span id="header-account-label" data-design-text-token="label-sm" class="font-mono text-label-sm">#001</span>
+        </button>
+
+        <div id="account-dropdown-menu" hidden class="hidden absolute right-0 top-full pt-gutter-sm w-60">
+          <ul role="menu" class="w-full rounded-md bg-dark-surface-container-low/90 border border-dark-outline-variant/50 p-gutter-xs shadow-[0_16px_40px_rgba(0,0,0,0.65)] flex flex-col gap-gutter-xs">
+          <li role="menuitem" data-nav="profile" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface cursor-pointer glow-text transition-all duration-hover-glow hover:bg-dark-surface-container-high/80 hover:text-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Thông tin tài khoản</span>
+          </li>
+          <li role="menuitem" data-nav="cart" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface cursor-pointer glow-text transition-all duration-hover-glow hover:bg-dark-surface-container-high/80 hover:text-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Giỏ hàng của tôi</span>
+          </li>
+          <li role="menuitem" data-nav="my-items" class="nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-on-surface cursor-pointer glow-text transition-all duration-hover-glow hover:bg-dark-surface-container-high/80 hover:text-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Mặt hàng của tôi</span>
+          </li>
+          <li id="admin-users-nav-item" role="menuitem" data-nav="admin-users" class="hidden nav-item flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-tertiary cursor-pointer glow-text transition-all duration-hover-glow hover:bg-dark-surface-container-high/80">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_person</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Danh sách người dùng</span>
+          </li>
+          <li role="separator" class="my-gutter-xs border-t border-dark-outline-variant/40"></li>
+            <li id="logout-btn" role="menuitem" data-component-variant="destructive" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-dark-error cursor-pointer transition-all duration-hover-glow hover:bg-dark-error-container/30">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Đăng xuất</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Floating Stage -->
+    <main id="floating-stage" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-gutter-lg pt-20 pb-20 flex flex-col justify-center">
+
+      <!-- VIEW 1: TRANG CHỦ (Default, Empty Marketplace) -->
+      <section id="view-home" class="page-view flex flex-col items-center text-center gap-gutter-xl py-section">
+        <div class="flex flex-col items-center gap-gutter-md max-w-2xl">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/90 border border-accent-glow-violet/50 font-mono text-label-sm text-dark-secondary glow-pink" data-design-text-token="label-sm">
+            STUDENT TEST WEB · EPHEMERAL MARKET
+          </span>
+          <h1 class="font-display text-display-lg text-dark-on-surface text-balance glow-text" data-design-text-token="display-lg">
+            Xin chào và cảm ơn đã tin tưởng ghé thăm.
+          </h1>
+          <p class="font-body text-body-lg text-dark-on-surface text-pretty max-w-prose" data-design-text-token="body-lg">
+            Không gian giao dịch thử nghiệm của sinh viên — nhẹ nhàng, tối giản và trôi nổi trong màn đêm. Mọi tài khoản và mặt hàng đều mang tính tạm thời qua ngày.
+          </p>
+        </div>
+
+        <!-- Empty State Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-xl rounded-md bg-dark-surface-container-lowest/90 border border-accent-glow-violet/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_0_40px_rgba(192,132,252,0.12)]">
+          <span class="material-symbols-outlined text-[36px] text-accent-glow-violet glow-violet">inventory_2</span>
+          <h2 class="font-headline text-headline-md text-dark-tertiary glow-gold" data-design-text-token="headline-md">
+            Trang chủ hiện đang trống
+          </h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Chưa có ai đăng bán mặt hàng nào trên đây cả. Bạn có thể mở nút Home ở góc trên bên trái để dạo quanh Shop, Diễn đàn hoặc Đăng nhập để bắt đầu đăng bán.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <button type="button" onclick="navigateTo(&#39;shop&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-surface-container-high/80 border border-success/50 text-success font-label text-label-lg glow-emerald transition-all duration-hover-glow hover:border-success hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-lg">Khám phá Shop</span>
+            </button>
+            <button type="button" onclick="navigateTo(&#39;auth&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_24px_rgba(0,245,255,0.55)]">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg">Đăng nhập / Đăng ký</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: SHOP -->
+      <section id="view-shop" class="page-view hidden flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-dark-outline-variant/30 pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Shop</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+              Danh sách các mặt hàng được đăng bán trong ngày.
+            </p>
+          </div>
+          <button type="button" onclick="currentUser ? navigateTo(&#39;my-items&#39;) : navigateTo(&#39;auth&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high/70 border border-dark-outline-variant/60 text-dark-primary font-label text-label-lg glow-text transition-all duration-hover-glow hover:border-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_business</span>
+            <span data-design-text-token="label-lg">Đăng bán mặt hàng</span>
+          </button>
+        </div>
+
+        <div id="shop-empty-state" class="rounded-md bg-dark-surface-container/60 border border-dark-outline-variant/40 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[32px] text-dark-outline">storefront</span>
+          <h2 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Chưa có mặt hàng nào được rao bán</h2>
+          <p class="font-body text-body-md text-dark-outline max-w-md" data-design-text-token="body-md">
+            Khi có sinh viên đăng bán sản phẩm ở mục &#34;Mặt hàng của tôi&#34;, sản phẩm sẽ xuất hiện ngay tại đây.
+          </p>
+        </div>
+
+        <div id="shop-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch"></div>
+      </section>
+
+      <!-- VIEW 3: GIỚI THIỆU -->
+      <section id="view-about" class="page-view hidden flex flex-col items-center gap-gutter-xl">
+        <div class="max-w-2xl text-center flex flex-col gap-gutter-sm">
+          <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Giới thiệu</h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant" data-design-text-token="body-lg">
+            Câu chuyện nhỏ phía sau một trang web thử nghiệm được dựng lên từ sự tò mò.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg w-full items-stretch">
+          <article class="rounded-md bg-dark-surface-container/75 border border-dark-primary/40 p-gutter-lg flex flex-col gap-gutter-sm transition-all duration-hover-glow hover:border-dark-primary hover:shadow-[0_0_24px_rgba(0,245,255,0.2)]">
+            <span class="material-symbols-outlined text-[24px] text-dark-primary glow-text">cloud_queue</span>
+            <h2 class="font-title text-title-lg text-dark-primary glow-text" data-design-text-token="title-lg">InfinityFree</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Nơi lưu trú miễn phí giúp một dự án sinh viên có thể lên sóng ngay lập tức mà không cần bận tâm đến chi phí máy chủ.
+            </p>
+          </article>
+
+          <article class="rounded-md bg-dark-surface-container/75 border border-accent-glow-violet/40 p-gutter-lg flex flex-col gap-gutter-sm transition-all duration-hover-glow hover:border-accent-glow-violet hover:shadow-[0_0_24px_rgba(192,132,252,0.2)]">
+            <span class="material-symbols-outlined text-[24px] text-accent-glow-violet glow-violet">draw</span>
+            <h2 class="font-title text-title-lg text-accent-glow-violet glow-violet" data-design-text-token="title-lg">Stitch</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Phác thảo giao diện nền tối, chọn nhịp điệu chữ phát sáng và biến những ý tưởng bay bổng thành khung hình có hồn.
+            </p>
+          </article>
+
+          <article class="rounded-md bg-dark-surface-container/75 border border-dark-secondary/40 p-gutter-lg flex flex-col gap-gutter-sm transition-all duration-hover-glow hover:border-dark-secondary hover:shadow-[0_0_24px_rgba(244,114,182,0.2)]">
+            <span class="material-symbols-outlined text-[24px] text-dark-secondary glow-pink">rocket_launch</span>
+            <h2 class="font-title text-title-lg text-dark-secondary glow-pink" data-design-text-token="title-lg">Google Antigravity</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Trợ thủ đồng hành tinh chỉnh từng dòng mã, hiệu ứng chuyển cảnh mượt mà và những tính năng tương tác gọn gàng.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 4: LIÊN HỆ (Exact required centered copy) -->
+      <section id="view-contact" class="page-view hidden flex flex-col items-center justify-center text-center py-section">
+        <article class="w-full max-w-md rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
+          <span class="material-symbols-outlined text-[28px] text-dark-primary">school</span>
+          <div class="flex flex-col items-center gap-gutter-sm text-center">
+            <p class="font-mono text-mono-md text-dark-primary tabular-nums glow-text" data-design-text-token="mono-md">126000492</p>
+            <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Trần Kiến Quốc</h1>
+            <p class="font-mono text-mono-md text-dark-on-surface-variant glow-text" data-design-text-token="mono-md">26CT111</p>
+            <p class="font-body text-body-lg text-dark-on-surface-variant glow-text" data-design-text-token="body-lg">ngành công nghệ thông tin</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 5: ĐĂNG NHẬP / ĐĂNG KÝ -->
+      <section id="view-auth" class="page-view hidden flex flex-col items-center gap-gutter-lg">
+        <div class="w-full max-w-md rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/40 p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_16px_48px_rgba(0,0,0,0.55)]">
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant/30">
+            <button type="button" id="tab-login-btn" onclick="switchAuthTab(&#39;login&#39;)" class="py-gutter-sm rounded font-label text-label-lg bg-dark-surface-container-high text-dark-primary transition-colors">
+              <span data-design-text-token="label-lg">Đăng nhập</span>
+            </button>
+            <button type="button" id="tab-register-btn" onclick="switchAuthTab(&#39;register&#39;)" class="py-gutter-sm rounded font-label text-label-lg text-dark-outline hover:text-dark-on-surface transition-colors">
+              <span data-design-text-token="label-lg">Đăng ký</span>
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="flex flex-col gap-gutter-md" onsubmit="handleLogin(event)">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Tên tài khoản hoặc Số thứ tự</span>
+              <input id="login-username" type="text" required placeholder="VD: 001" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Mật khẩu</span>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" required placeholder="Nhập mật khẩu" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm pr-10 font-mono text-mono-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+                <button type="button" onclick="togglePasswordVisibility(&#39;login-password&#39;, this)" aria-label="Hiện mật khẩu" class="absolute right-2 text-dark-outline hover:text-dark-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <p id="login-error" class="hidden font-body text-body-md text-dark-error" role="alert"></p>
+
+            <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_20px_rgba(142,213,255,0.45)]">
+              <span data-design-text-token="label-lg">Vào hệ thống</span>
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" class="hidden flex flex-col gap-gutter-md" onsubmit="handleRegister(event)">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Họ và tên</span>
+              <input id="reg-name" type="text" required placeholder="Nhập tên của bạn" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Email</span>
+              <input id="reg-email" type="email" required placeholder="sinhvien@example.edu.vn" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Mật khẩu</span>
+              <div class="relative flex items-center">
+                <input id="reg-pass-1" type="password" required placeholder="Nhập mật khẩu" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm pr-10 font-mono text-mono-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+                <button type="button" onclick="togglePasswordVisibility(&#39;reg-pass-1&#39;, this)" aria-label="Hiện mật khẩu" class="absolute right-2 text-dark-outline hover:text-dark-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Nhập lại mật khẩu</span>
+              <div class="relative flex items-center">
+                <input id="reg-pass-2" type="password" required placeholder="Nhập lại mật khẩu" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm pr-10 font-mono text-mono-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+                <button type="button" onclick="togglePasswordVisibility(&#39;reg-pass-2&#39;, this)" aria-label="Hiện mật khẩu" class="absolute right-2 text-dark-outline hover:text-dark-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_20px_rgba(142,213,255,0.45)]">
+              <span data-design-text-token="label-lg">Đăng ký tài khoản</span>
+            </button>
+          </form>
+
+          <!-- Registration Success Result Card -->
+          <div id="reg-result-card" class="hidden rounded bg-dark-surface-container-lowest border border-dark-primary/60 p-gutter-md flex flex-col gap-gutter-sm">
+            <p class="font-label text-label-sm text-dark-tertiary uppercase" data-design-text-token="label-sm">Đây là web test — Tài khoản cấp tự động</p>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-dark-on-surface-variant">Tên tài khoản:</span>
+              <span id="reg-generated-id" class="font-mono text-mono-md text-dark-primary tabular-nums">001</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-dark-on-surface-variant">Mật khẩu (4 số):</span>
+              <span id="reg-generated-pin" class="font-mono text-mono-md text-dark-primary tabular-nums">0000</span>
+            </div>
+            <button type="button" onclick="autoFillRegisteredLogin()" class="mt-gutter-xs w-full py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Đăng nhập ngay với tài khoản này</span>
+            </button>
+          </div>
+
+          <!-- Student Ephemeral Notice -->
+          <div class="rounded bg-dark-surface-container-lowest/70 border border-dark-outline-variant/30 p-gutter-md">
+            <p class="font-body text-body-md text-dark-outline text-pretty" data-design-text-token="body-md">
+              Lưu ý: Web sẽ không lưu bất kỳ thông tin nào (email hay mật khẩu). Mọi tài khoản đều được đánh số thứ tự và tự động xóa khi qua ngày — khuyến nghị không thức đêm để chờ khoảnh khắc này.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: DIỄN ĐÀN (Forum + Comments + 1-on-1 Private Chat + Admin Moderation) -->
+      <section id="view-forum" class="page-view hidden flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-dark-outline-variant/30 pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Diễn đàn</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+              Tạo chủ đề, bình luận hoặc nhấn vào tên tài khoản để nhắn tin riêng tư tuyệt đối.
+            </p>
+          </div>
+          <button type="button" onclick="toggleTopicComposer()" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_20px_rgba(142,213,255,0.45)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+            <span data-design-text-token="label-lg">Tạo chủ đề</span>
+          </button>
+        </div>
+
+        <!-- New Topic Composer (Rich-text toolbar + 25.000 char counter) -->
+        <form id="topic-composer" class="hidden rounded-md bg-dark-surface-container/85 border border-dark-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md" onsubmit="handleCreateTopic(event)">
+          <h2 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Chủ đề mới</h2>
+          <input id="topic-title-input" type="text" required placeholder="Tiêu đề chủ đề..." class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+
+          <div class="rounded-md border border-dark-outline-variant/70 bg-dark-surface-container-lowest overflow-hidden">
+            <div class="flex flex-wrap items-center gap-1 px-gutter-sm py-gutter-xs border-b border-dark-outline-variant/40 bg-dark-surface-container-high/50">
+              <button type="button" onclick="execEditorCmd(&#39;topic-body-editor&#39;,&#39;bold&#39;)" title="In đậm" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary font-bold">B</button>
+              <button type="button" onclick="execEditorCmd(&#39;topic-body-editor&#39;,&#39;italic&#39;)" title="In nghiêng" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary italic">I</button>
+              <button type="button" onclick="execEditorCmd(&#39;topic-body-editor&#39;,&#39;underline&#39;)" title="Gạch chân" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary underline">U</button>
+              <button type="button" onclick="execEditorCmd(&#39;topic-body-editor&#39;,&#39;insertUnorderedList&#39;)" title="Danh sách" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary">•</button>
+              <button type="button" onclick="execEditorCmd(&#39;topic-body-editor&#39;,&#39;insertOrderedList&#39;)" title="Đánh số" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary font-mono text-label-sm">1.</button>
+              <button type="button" onclick="execEditorCmd(&#39;topic-body-editor&#39;,&#39;formatBlock&#39;,&#39;blockquote&#39;)" title="Trích dẫn" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary">&#34;</button>
+              <button type="button" onclick="execEditorCmd(&#39;topic-body-editor&#39;,&#39;formatBlock&#39;,&#39;pre&#39;)" title="Mã code" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary font-mono text-label-sm">{}</button>
+              <button type="button" onclick="insertEditorLink(&#39;topic-body-editor&#39;)" title="Chèn liên kết" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-on-surface hover:border-dark-primary flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">link</span></button>
+              <label title="Đính kèm ảnh" class="w-8 h-8 rounded border border-dark-outline-variant/40 text-dark-secondary hover:border-dark-primary flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">image</span>
+                <input id="topic-image-input" type="file" accept="image/*" class="hidden">
+              </label>
+            </div>
+            <div id="topic-body-editor" contenteditable="true" data-placeholder="Nội dung chia sẻ (tối đa 25.000 ký tự)..." oninput="enforceEditorLimit(this, &#39;topic-char-count&#39;, 25000)" class="min-h-[120px] max-h-72 overflow-y-auto px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:outline-none"></div>
+            <div class="px-gutter-md py-gutter-xs border-t border-dark-outline-variant/30 flex items-center justify-between text-dark-outline font-mono text-label-sm">
+              <span id="topic-char-count" class="tabular-nums">0 / 25.000 ký tự</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Đăng chủ đề</span>
+            </button>
+            <button type="button" onclick="toggleTopicComposer()" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant/50 text-dark-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Hủy</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Forum Feed -->
+        <div id="forum-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- VIEW 7: THÔNG TIN TÀI KHOẢN -->
+      <section id="view-profile" class="page-view hidden flex flex-col items-center gap-gutter-lg">
+        <div class="w-full max-w-lg rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/40 p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div id="profile-avatar-box" class="w-16 h-16 rounded-full bg-dark-surface-container-high border border-dark-primary/50 flex items-center justify-center overflow-hidden">
+              <span class="material-symbols-outlined text-[32px] text-dark-primary">person</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="profile-username-display" class="font-headline text-headline-md text-dark-on-surface glow-text" data-design-text-token="headline-md">#001</h1>
+              <p id="profile-role-badge" class="font-mono text-label-sm text-dark-outline" data-design-text-token="label-sm">Tài khoản sinh viên</p>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant/50 text-dark-on-surface cursor-pointer hover:border-dark-primary hover:text-dark-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Thay đổi Avatar</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+          </label>
+
+          <form class="flex flex-col gap-gutter-md border-t border-dark-outline-variant/30 pt-gutter-md" onsubmit="handleSaveProfile(event)">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Đổi tên đăng nhập</span>
+              <input id="edit-username-input" type="text" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Đổi tên hiển thị</span>
+              <input id="edit-displayname-input" type="text" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Đổi thông tin giới thiệu</span>
+              <textarea id="edit-bio-input" rows="2" placeholder="Giới thiệu ngắn về bạn..." class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none"></textarea>
+            </label>
+
+            <p id="profile-save-msg" class="hidden font-body text-body-md text-success"></p>
+
+            <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Lưu thông tin tài khoản</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 8: GIỎ HÀNG CỦA TÔI -->
+      <section id="view-cart" class="page-view hidden flex flex-col gap-gutter-lg max-w-2xl mx-auto w-full">
+        <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Giỏ hàng của tôi</h1>
+
+        <div class="rounded-md bg-dark-surface-container/80 border border-dark-tertiary/40 p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[24px] text-dark-tertiary">savings</span>
+          <p class="font-body text-body-lg text-dark-tertiary text-pretty" data-design-text-token="body-lg">
+            Tôi muốn tốt cho bạn tránh ăn quỵt nên ko thanh toán gì hết nha.
+          </p>
+        </div>
+
+        <!-- Bulk Checkout & Payment Method Bar (Top) -->
+        <div class="rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Phương thức thanh toán</span>
+              <select id="cart-payment-method" class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+                <option value="Ngân hàng Vietcombank (VCB)">Ngân hàng Vietcombank (VCB)</option>
+                <option value="Ngân hàng Techcombank (TCB)">Ngân hàng Techcombank (TCB)</option>
+                <option value="Ngân hàng MB Bank">Ngân hàng MB Bank</option>
+                <option value="Ví MoMo">Ví MoMo</option>
+                <option value="Tiền mặt khi nhận hàng (COD)">Tiền mặt khi nhận hàng (COD)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Số tài khoản / Ghi chú (tuỳ chọn)</span>
+              <input id="cart-bank-account" type="text" placeholder="VD: 1029384756 · Nguyễn Văn A" class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-sm py-gutter-xs font-mono text-label-sm focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-t border-dark-outline-variant/30 pt-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer text-dark-on-surface font-body text-body-md">
+              <input id="cart-select-all" type="checkbox" onchange="toggleSelectAllCart(this.checked)" class="rounded border-dark-outline-variant bg-dark-surface-container-lowest text-dark-primary">
+              <span>Chọn tất cả</span>
+            </label>
+            <div class="flex items-center gap-gutter-md">
+              <span id="cart-selected-total" class="font-mono text-mono-md text-dark-primary tabular-nums">0 đ</span>
+              <button type="button" onclick="bulkCheckoutCart()" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+                Thanh toán hàng loạt
+              </button>
+            </div>
+          </div>
+          <p id="cart-checkout-feedback" class="hidden font-body text-body-md text-dark-tertiary"></p>
+        </div>
+
+        <div id="cart-items-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- VIEW 9: MẶT HÀNG CỦA TÔI -->
+      <section id="view-my-items" class="page-view hidden flex flex-col gap-gutter-lg max-w-2xl mx-auto w-full">
+        <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Mặt hàng của tôi</h1>
+
+        <form class="rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/40 p-gutter-xl flex flex-col gap-gutter-md" onsubmit="handlePostItem(event)">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Tên / Thông tin mặt hàng</span>
+            <input id="item-name-input" type="text" required placeholder="VD: Giáo trình Giải tích 1, Bàn phím cơ..." class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Giá bán (VNĐ)</span>
+            <input id="item-price-input" type="number" required min="0" placeholder="50000" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Ảnh sản phẩm</span>
+            <input id="item-image-input" type="file" accept="image/*" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md">
+          </label>
+
+          <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_20px_rgba(142,213,255,0.45)]">
+            <span data-design-text-token="label-lg">Đăng bán lên Shop</span>
+          </button>
+
+          <p class="font-body text-body-md text-dark-outline pt-gutter-xs" data-design-text-token="body-md">
+            Lưu ý: Mặt hàng của sinh viên tương tự tài khoản nha, sau khi qua ngày nó sẽ tự xóa (riêng hàng bán của admin được giữ nguyên không xóa).
+          </p>
+        </form>
+      </section>
+
+      <!-- VIEW 10: DANH SÁCH NGƯỜI DÙNG (Admin Only) -->
+      <section id="view-admin-users" class="page-view hidden flex flex-col gap-gutter-lg max-w-3xl mx-auto w-full">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg text-dark-tertiary glow-text" data-design-text-token="display-lg">Danh sách người dùng</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Chỉ hiển thị các tài khoản sinh viên đang hoạt động (không hiển thị tài khoản đã xóa).
+          </p>
+        </div>
+
+        <div id="admin-users-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Fixed Bottom Notice Bar (stays pinned at the bottom of the screen across every page & scroll) -->
+    <footer id="global-notice-bar" class="fixed bottom-0 inset-x-0 z-20 bg-dark-surface-container-lowest/80 border-t border-dark-outline-variant/40 px-gutter-lg py-gutter-sm text-center">
+      <p class="font-body text-label-sm text-dark-on-surface-variant max-w-5xl mx-auto text-pretty" data-design-text-token="label-sm">
+        <span class="font-label text-dark-tertiary glow-gold">Lưu ý:</span>
+        <span class="glow-text">Đây là web thử nghiệm của sinh viên — tài khoản, bài viết và mặt hàng của sinh viên sẽ tự động xóa khi qua ngày (riêng chủ đề, tin nhắn và hàng bán của admin được giữ nguyên).</span>
+      </p>
+    </footer>
+
+    <!-- Floating Private 1-on-1 Chat Drawer (Strictly private between 2 users, even admin cannot see) -->
+    <aside id="private-chat-drawer" class="hidden fixed bottom-16 right-gutter-lg z-40 w-80 rounded-md bg-dark-surface-container-low/95 border border-dark-primary/40 shadow-[0_16px_48px_rgba(0,0,0,0.75)] flex flex-col overflow-hidden">
+      <div class="px-gutter-md py-gutter-sm bg-dark-surface-container-high border-b border-dark-outline-variant/40 flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-dark-primary">lock</span>
+          <span id="chat-peer-name" class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Chat riêng</span>
+        </div>
+        <button type="button" onclick="closePrivateChat()" aria-label="Đóng chat" class="text-dark-outline hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div id="chat-messages-box" class="p-gutter-md h-56 overflow-y-auto flex flex-col gap-gutter-sm font-body text-body-md"></div>
+      <form class="p-gutter-sm border-t border-dark-outline-variant/40 flex items-center gap-gutter-xs" onsubmit="sendPrivateMessage(event)">
+        <input id="chat-msg-input" type="text" required placeholder="Nhắn riêng tư..." class="flex-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-sm py-gutter-xs font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+        <button type="submit" aria-label="Gửi tin nhắn" class="p-gutter-xs rounded bg-dark-primary text-dark-on-primary">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </form>
+    </aside>
+
+  </div>
+
+  <script>
+    // Phiên bản giao diện nền, các chức năng lưu dữ liệu thật làm bằng PHP trong các file riêng
+    const adminAccounts = []; // Danh sách admin sẽ được nạp từ auth.php
+
+    // Continuous drifting mist/vapor sweeping from one side to the other without ever blurring text
+    (function scheduleRandomDriftingMist() {
+      const mistEl = document.getElementById('drifting-mist-veil');
+      if (!mistEl) return;
+      function triggerMist() {
+        const cls = Math.random() > 0.5 ? 'mist-drift-ltr' : 'mist-drift-rtl';
+        const nextDelayMs = 4200 + Math.random() * 5200;
+        mistEl.classList.remove('mist-drift-ltr', 'mist-drift-rtl');
+        void mistEl.offsetWidth;
+        mistEl.classList.add(cls);
+        setTimeout(() => {
+          mistEl.classList.remove('mist-drift-ltr', 'mist-drift-rtl');
+          setTimeout(triggerMist, nextDelayMs);
+        }, 6900);
+      }
+      setTimeout(triggerMist, 2600);
+    })();
+
+    // App State (Ephemeral in-memory student test web)
+    let nextSeqId = 1;
+    let currentUser = null;
+    const users = []; // Active student accounts (does not list deleted accounts)
+    const products = []; // Starts empty as requested
+    const cartItems = [];
+    const forumTopics = [
+      {
+        id: 'topic-1',
+        authorId: 'admindauroi',
+        isAdmin: true,
+        persistent: true,
+        title: 'Chào mừng đến với diễn đàn thử nghiệm sinh viên',
+        body: 'Bài viết, bình luận và tài khoản sinh viên sẽ tự động xóa khi qua ngày; riêng chủ đề, tin nhắn và hàng bán của admin được giữ nguyên không xóa. Nhấn vào tên bất kỳ ai để mở chat riêng tư.',
+        imageUrl: null,
+        hidden: false,
+        comments: []
+      }
+    ];
+    const privateChats = {};
+    let activeChatPeer = null;
+
+    // Dropdown hover-to-open + click-to-pin behavior for Home and Account menus
+    const homeWrapper = document.getElementById('home-menu-wrapper');
+    const homeTrigger = document.getElementById('home-trigger-btn');
+    const homeMenu = document.getElementById('home-dropdown-menu');
+    const accountWrapper = document.getElementById('account-menu-wrapper');
+    const accountTrigger = document.getElementById('account-trigger-btn');
+    const accountMenu = document.getElementById('account-dropdown-menu');
+
+    const menuState = {
+      homePinned: false,
+      accountPinned: false
+    };
+
+    function openMenu(trigger, menu) {
+      menu.removeAttribute('hidden');
+      menu.classList.remove('hidden');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu(trigger, menu) {
+      menu.setAttribute('hidden', '');
+      menu.classList.add('hidden');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    // Home menu: hover opens, mouseleave closes unless pinned; click toggles pin
+    homeWrapper.addEventListener('mouseenter', () => {
+      openMenu(homeTrigger, homeMenu);
+    });
+    homeWrapper.addEventListener('mouseleave', () => {
+      if (!menuState.homePinned) closeMenu(homeTrigger, homeMenu);
+    });
+    homeTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menuState.homePinned = !menuState.homePinned;
+      if (menuState.homePinned) {
+        openMenu(homeTrigger, homeMenu);
+      } else {
+        closeMenu(homeTrigger, homeMenu);
+      }
+    });
+
+    // Account menu: hover opens, mouseleave closes unless pinned; click toggles pin
+    accountWrapper.addEventListener('mouseenter', () => {
+      openMenu(accountTrigger, accountMenu);
+    });
+    accountWrapper.addEventListener('mouseleave', () => {
+      if (!menuState.accountPinned) closeMenu(accountTrigger, accountMenu);
+    });
+    accountTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menuState.accountPinned = !menuState.accountPinned;
+      if (menuState.accountPinned) {
+        openMenu(accountTrigger, accountMenu);
+      } else {
+        closeMenu(accountTrigger, accountMenu);
+      }
+    });
+
+    document.querySelectorAll('.nav-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const target = item.getAttribute('data-nav');
+        menuState.homePinned = false;
+        menuState.accountPinned = false;
+        closeMenu(homeTrigger, homeMenu);
+        closeMenu(accountTrigger, accountMenu);
+        if (target) navigateTo(target);
+      });
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      currentUser = null;
+      syncAuthUI();
+      navigateTo('home');
+    });
+
+    // 2s Flash -> Dark Sweep -> Slow Content Reveal Transition
+    function navigateTo(viewName) {
+      closeMenu(homeTrigger, homeMenu);
+      closeMenu(accountTrigger, accountMenu);
+
+      const veil = document.getElementById('transition-veil');
+      const stage = document.getElementById('floating-stage');
+
+      veil.classList.remove('transition-veil-active');
+      stage.classList.remove('page-reveal-active');
+      void veil.offsetWidth;
+      veil.classList.add('transition-veil-active');
+      stage.classList.add('page-reveal-active');
+
+      document.querySelectorAll('.page-view').forEach((el) => el.classList.add('hidden'));
+      const targetEl = document.getElementById('view-' + viewName);
+      if (targetEl) targetEl.classList.remove('hidden');
+
+      if (viewName === 'shop') renderShop();
+      if (viewName === 'forum') renderForum();
+      if (viewName === 'cart') renderCart();
+      if (viewName === 'profile') renderProfile();
+      if (viewName === 'admin-users') renderAdminUsers();
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const loginBtn = document.getElementById('tab-login-btn');
+      const regBtn = document.getElementById('tab-register-btn');
+      document.getElementById('reg-result-card').classList.add('hidden');
+      document.getElementById('login-error').classList.add('hidden');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        loginBtn.classList.add('bg-dark-surface-container-high', 'text-dark-primary');
+        regBtn.classList.remove('bg-dark-surface-container-high', 'text-dark-primary');
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        regBtn.classList.add('bg-dark-surface-container-high', 'text-dark-primary');
+        loginBtn.classList.remove('bg-dark-surface-container-high', 'text-dark-primary');
+      }
+    }
+
+    let lastRegisteredCreds = null;
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const p1 = document.getElementById('reg-pass-1').value;
+      const p2 = document.getElementById('reg-pass-2').value;
+      if (p1 !== p2) {
+        alert('Hai lần nhập mật khẩu chưa khớp.');
+        return;
+      }
+
+      const seq = String(nextSeqId++).padStart(3, '0');
+      const pin = String(Math.floor(1000 + Math.random() * 9000));
+      const newUser = {
+        id: seq,
+        name: name || ('Sinh viên ' + seq),
+        password: pin,
+        isAdmin: false,
+        mutedUntil: 0,
+        avatarUrl: null
+      };
+      users.push(newUser);
+      lastRegisteredCreds = { id: seq, pin: pin };
+
+      document.getElementById('reg-generated-id').textContent = seq;
+      document.getElementById('reg-generated-pin').textContent = pin;
+      document.getElementById('reg-result-card').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function autoFillRegisteredLogin() {
+      if (!lastRegisteredCreds) return;
+      switchAuthTab('login');
+      document.getElementById('login-username').value = lastRegisteredCreds.id;
+      document.getElementById('login-password').value = lastRegisteredCreds.pin;
+    }
+
+    function isSupremeId(id) {
+      return adminAccounts.some((a) => a.id === id && a.isSupremeAdmin);
+    }
+
+    function isAdminId(id) {
+      return adminAccounts.some((a) => a.id === id);
+    }
+
+    function getDisplayNameById(id) {
+      const adm = adminAccounts.find((a) => a.id === id);
+      if (adm) return adm.name;
+      const usr = users.find((u) => u.id === id);
+      if (usr) return usr.name;
+      return id;
+    }
+
+    // Đăng nhập giao diện giả, chưa kiểm tra mật khẩu. Thành viên feature/auth thay bằng auth.php.
+    function handleLogin(e) {
+      e.preventDefault();
+      // TODO: thay bằng fetch('auth.php') ở nhánh feature/auth
+      const errEl = document.getElementById('login-error');
+      errEl.textContent = 'Đăng nhập sẽ được xử lý ở máy chủ (auth.php).';
+      errEl.classList.remove('hidden');
+    }
+
+    // Chỉ hoạt động khi có đăng nhập thật ở auth.php, hiện tại là khung chờ
+    function syncAuthUI() {
+      const accountWrapper = document.getElementById('account-menu-wrapper');
+      const navAuth = document.getElementById('nav-auth-item');
+      const adminUsersItem = document.getElementById('admin-users-nav-item');
+      const headerLabel = document.getElementById('header-account-label');
+
+      if (currentUser) {
+        accountWrapper.classList.remove('hidden');
+        navAuth.classList.add('hidden');
+        headerLabel.textContent = currentUser.isSupremeAdmin ? 'SUPREME' : (currentUser.isAdmin ? 'ADMIN' : currentUser.name);
+        if (currentUser.isAdmin) {
+          adminUsersItem.classList.remove('hidden');
+          headerLabel.classList.add('text-dark-tertiary');
+        } else {
+          adminUsersItem.classList.add('hidden');
+          headerLabel.classList.remove('text-dark-tertiary');
+        }
+      } else {
+        accountWrapper.classList.add('hidden');
+        navAuth.classList.remove('hidden');
+        adminUsersItem.classList.add('hidden');
+      }
+    }
+
+    // Chỉ hoạt động khi có đăng nhập thật ở auth.php, hiện tại là khung chờ
+    function renderProfile() {
+      if (!currentUser) return;
+      document.getElementById('profile-username-display').textContent = currentUser.name;
+      document.getElementById('profile-role-badge').textContent = currentUser.isSupremeAdmin ? 'Admin Tối Cao' : (currentUser.isAdmin ? 'Quản trị viên (Admin)' : 'Tài khoản sinh viên thử nghiệm');
+      document.getElementById('edit-username-input').value = currentUser.id;
+      document.getElementById('edit-displayname-input').value = currentUser.name;
+      document.getElementById('edit-bio-input').value = currentUser.bio || '';
+      document.getElementById('profile-save-msg').classList.add('hidden');
+    }
+
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const newUsername = document.getElementById('edit-username-input').value.trim();
+      const newDisplay = document.getElementById('edit-displayname-input').value.trim();
+      const newBio = document.getElementById('edit-bio-input').value.trim();
+
+      if (newUsername) currentUser.id = newUsername;
+      if (newDisplay) currentUser.name = newDisplay;
+      currentUser.bio = newBio;
+      syncAuthUI();
+      renderProfile();
+      const msg = document.getElementById('profile-save-msg');
+      msg.textContent = 'Đã cập nhật thông tin tài khoản.';
+      msg.classList.remove('hidden');
+    }
+
+    function handleAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file || !currentUser) return;
+      const url = URL.createObjectURL(file);
+      currentUser.avatarUrl = url;
+      const box = document.getElementById('profile-avatar-box');
+      box.innerHTML = '<img src="' + url + '" alt="Avatar" class="w-full h-full object-cover">';
+    }
+
+    function handlePostItem(e) {
+      e.preventDefault();
+      if (!currentUser) {
+        navigateTo('auth');
+        return;
+      }
+      const name = document.getElementById('item-name-input').value.trim();
+      const price = Number(document.getElementById('item-price-input').value);
+      const file = document.getElementById('item-image-input').files[0];
+      const imgUrl = file ? URL.createObjectURL(file) : null;
+
+      products.unshift({
+        id: 'item-' + Date.now(),
+        name,
+        price,
+        imageUrl: imgUrl,
+        sellerId: currentUser.id,
+        sellerIsAdmin: currentUser.isAdmin,
+        persistent: currentUser.isAdmin
+      });
+      e.target.reset();
+      navigateTo('shop');
+    }
+
+    function renderShop() {
+      const empty = document.getElementById('shop-empty-state');
+      const grid = document.getElementById('shop-grid');
+      grid.innerHTML = '';
+
+      if (products.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      products.forEach((p, idx) => {
+        const card = document.createElement('article');
+        card.className = 'rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-lg h-full';
+        const media = p.imageUrl
+          ? '<img src="' + p.imageUrl + '" alt="' + p.name + '" class="w-full h-40 object-cover rounded">'
+          : '<div class="w-full h-40 rounded bg-dark-surface-container-lowest flex items-center justify-center text-dark-outline"><span class="material-symbols-outlined text-[32px]">image</span></div>';
+
+        const adminBtn = currentUser && currentUser.isAdmin
+          ? '<button type="button" onclick="removeProduct(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Gỡ hàng</button>'
+          : '';
+
+        const sellerLine = p.sellerIsAdmin
+          ? '<p class="font-mono text-label-sm text-dark-tertiary glow-gold">Người bán: ★ ' + getDisplayNameById(p.sellerId) + ' · Giữ nguyên</p>'
+          : '<p class="font-mono text-label-sm text-dark-outline">Người bán: ' + getDisplayNameById(p.sellerId) + '</p>';
+
+        card.innerHTML = media +
+          '<div class="flex flex-col gap-gutter-xs flex-1 pt-gutter-xs">' +
+            '<h3 class="font-title text-title-md text-dark-on-surface">' + p.name + '</h3>' +
+            '<p class="font-mono text-mono-md text-dark-primary tabular-nums">' + p.price.toLocaleString('vi-VN') + ' đ</p>' +
+            sellerLine +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant/30">' +
+            '<button type="button" onclick="buyProduct(' + idx + ')" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Thêm vào giỏ</button>' +
+            adminBtn +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+
+    function buyProduct(idx) {
+      if (!currentUser) {
+        navigateTo('auth');
+        return;
+      }
+      cartItems.push({ ...products[idx], selected: true });
+      navigateTo('cart');
+    }
+
+    function removeProduct(idx) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      // In Shop: admin removing an item permanently deletes it
+      products.splice(idx, 1);
+      renderShop();
+    }
+
+    function updateCartSummary() {
+      const total = cartItems.reduce((sum, item) => sum + (item.selected ? item.price : 0), 0);
+      const totalEl = document.getElementById('cart-selected-total');
+      if (totalEl) totalEl.textContent = total.toLocaleString('vi-VN') + ' đ';
+      const allEl = document.getElementById('cart-select-all');
+      if (allEl) allEl.checked = cartItems.length > 0 && cartItems.every((i) => i.selected);
+    }
+
+    function toggleSelectAllCart(checked) {
+      cartItems.forEach((item) => { item.selected = checked; });
+      renderCart();
+    }
+
+    function toggleCartItem(idx, checked) {
+      if (cartItems[idx]) cartItems[idx].selected = checked;
+      updateCartSummary();
+    }
+
+    function removeFromCart(idx) {
+      cartItems.splice(idx, 1);
+      renderCart();
+    }
+
+    function bulkCheckoutCart() {
+      const selected = cartItems.filter((i) => i.selected);
+      const fb = document.getElementById('cart-checkout-feedback');
+      if (selected.length === 0) {
+        fb.textContent = 'Vui lòng chọn ít nhất một mặt hàng để thanh toán hàng loạt.';
+        fb.classList.remove('hidden');
+        return;
+      }
+      const method = document.getElementById('cart-payment-method').value;
+      const bankNote = document.getElementById('cart-bank-account').value.trim();
+      const total = selected.reduce((s, i) => s + i.price, 0);
+      fb.textContent = 'Đã ghi nhận yêu cầu thanh toán hàng loạt ' + selected.length + ' món (' + total.toLocaleString('vi-VN') + ' đ) qua ' + method + (bankNote ? ' [' + bankNote + ']' : '') + ' — nhưng web test không thu tiền thật nha!';
+      fb.classList.remove('hidden');
+    }
+
+    function renderCart() {
+      // Dữ liệu tạm trong bộ nhớ, sẽ thay bằng database ở nhánh feature/forum và feature/shop
+      const box = document.getElementById('cart-items-list');
+      box.innerHTML = '';
+      if (cartItems.length === 0) {
+        box.innerHTML = '<p class="font-body text-body-md text-dark-outline">Giỏ hàng chưa có mặt hàng nào.</p>';
+        updateCartSummary();
+        return;
+      }
+      cartItems.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'rounded bg-dark-surface-container/70 border border-dark-outline-variant/40 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+        row.innerHTML =
+          '<label class="flex items-center gap-gutter-sm cursor-pointer">' +
+            '<input type="checkbox" ' + (item.selected ? 'checked' : '') + ' onchange="toggleCartItem(' + idx + ', this.checked)" class="rounded border-dark-outline-variant bg-dark-surface-container-lowest text-dark-primary">' +
+            '<div><p class="font-title text-title-md text-dark-on-surface">' + item.name + '</p><p class="font-mono text-label-sm text-dark-primary tabular-nums">' + item.price.toLocaleString('vi-VN') + ' đ</p></div>' +
+          '</label>' +
+          '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="font-mono text-label-sm text-dark-tertiary">Chưa thanh toán</span>' +
+            '<button type="button" onclick="removeFromCart(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Loại bỏ khỏi giỏ hàng</button>' +
+          '</div>';
+        box.appendChild(row);
+      });
+      updateCartSummary();
+    }
+
+    // Rich-text editor helpers (25.000 character limit for Forum Topics & Comments only)
+    function execEditorCmd(editorId, cmd, val) {
+      const el = document.getElementById(editorId);
+      if (!el) return;
+      el.focus();
+      document.execCommand(cmd, false, val || null);
+    }
+
+    function insertEditorLink(editorId) {
+      const url = prompt('Nhập đường dẫn liên kết (URL):', 'https://');
+      if (url) execEditorCmd(editorId, 'createLink', url);
+    }
+
+    function enforceEditorLimit(el, counterId, maxLen) {
+      const text = el.innerText || '';
+      if (text.length > maxLen) {
+        el.innerText = text.slice(0, maxLen);
+      }
+      const len = (el.innerText || '').length;
+      const counter = document.getElementById(counterId);
+      if (counter) counter.textContent = len.toLocaleString('vi-VN') + ' / ' + maxLen.toLocaleString('vi-VN') + ' ký tự';
+    }
+
+    function toggleTopicComposer() {
+      if (!currentUser) {
+        navigateTo('auth');
+        return;
+      }
+      if (currentUser.mutedUntil && Date.now() < currentUser.mutedUntil) {
+        alert('Tài khoản đang bị tắt chat tạm thời bởi quản trị viên.');
+        return;
+      }
+      document.getElementById('topic-composer').classList.toggle('hidden');
+    }
+
+    function handleCreateTopic(e) {
+      e.preventDefault();
+      const title = document.getElementById('topic-title-input').value.trim();
+      const editor = document.getElementById('topic-body-editor');
+      const plainText = (editor.innerText || '').trim();
+      if (!plainText) {
+        alert('Vui lòng nhập nội dung chủ đề.');
+        return;
+      }
+      if (plainText.length > 25000) {
+        alert('Nội dung tối đa 25.000 ký tự.');
+        return;
+      }
+      const bodyHtml = editor.innerHTML;
+      const file = document.getElementById('topic-image-input').files[0];
+      const imgUrl = file ? URL.createObjectURL(file) : null;
+
+      forumTopics.unshift({
+        id: 'topic-' + Date.now(),
+        authorId: currentUser.id,
+        isAdmin: currentUser.isAdmin,
+        persistent: currentUser.isAdmin,
+        title,
+        body: bodyHtml,
+        imageUrl: imgUrl,
+        hidden: false,
+        deleted: false,
+        comments: []
+      });
+      e.target.reset();
+      editor.innerHTML = '';
+      document.getElementById('topic-char-count').textContent = '0 / 25.000 ký tự';
+      document.getElementById('topic-composer').classList.add('hidden');
+      renderForum();
+    }
+
+    // Daily midnight reset: clears student accounts, items, topics, and messages,
+    // while keeping all admin topics, admin messages, and admin items intact.
+    // Chưa được gọi ở giao diện này. Sẽ chạy bằng cron hoặc PHP ở nhánh feature/shop và feature/forum.
+    function resetDailyEphemeralData() {
+      users.length = 0;
+      for (let i = products.length - 1; i >= 0; i--) {
+        if (!products[i].persistent && !products[i].sellerIsAdmin) products.splice(i, 1);
+      }
+      for (let i = forumTopics.length - 1; i >= 0; i--) {
+        if (!forumTopics[i].persistent && !forumTopics[i].isAdmin) {
+          forumTopics.splice(i, 1);
+        } else {
+          forumTopics[i].comments = forumTopics[i].comments.filter((c) => c.isAdmin);
+        }
+      }
+      Object.keys(privateChats).forEach((key) => {
+        privateChats[key] = privateChats[key].filter((m) => isAdminId(m.from));
+        if (privateChats[key].length === 0) delete privateChats[key];
+      });
+    }
+
+    function renderForum() {
+      // Dữ liệu tạm trong bộ nhớ, sẽ thay bằng database ở nhánh feature/forum và feature/shop
+      const list = document.getElementById('forum-list');
+      list.innerHTML = '';
+      const isViewerAdmin = Boolean(currentUser && currentUser.isAdmin);
+      const isViewerSupreme = Boolean(currentUser && currentUser.isSupremeAdmin);
+
+      forumTopics.forEach((t, tIdx) => {
+        // Only admins can see hidden or soft-deleted topics
+        if ((t.hidden || t.deleted) && !isViewerAdmin) return;
+
+        const card = document.createElement('article');
+        const stateClasses = t.deleted
+          ? 'opacity-55 blur-[0.5px]'
+          : (t.hidden ? 'opacity-50 blur-[1px]' : '');
+        card.className = 'rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-md ' + stateClasses;
+
+        const authorBadge = t.isAdmin
+          ? '<button type="button" onclick="openPrivateChat(\'' + t.authorId + '\')" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container/25 border border-dark-tertiary text-dark-tertiary font-mono text-label-sm admin-glow-badge">★ ' + getDisplayNameById(t.authorId) + '</button>'
+          : '<button type="button" onclick="openPrivateChat(\'' + t.authorId + '\')" class="font-mono text-label-sm text-dark-primary hover:underline">' + getDisplayNameById(t.authorId) + '</button>';
+
+        const supremeBtn = isViewerSupreme
+          ? '<button type="button" onclick="permanentDeleteTopic(' + tIdx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error text-dark-on-error font-label text-label-sm">Xóa vĩnh viễn</button>'
+          : '';
+
+        const adminControls = isViewerAdmin
+          ? '<div class="flex flex-wrap items-center gap-gutter-xs">' +
+              '<button type="button" onclick="toggleHideTopic(' + tIdx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">' + (t.hidden ? 'Hiện' : 'Ẩn') + '</button>' +
+              '<button type="button" onclick="deleteTopic(' + tIdx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">' + (t.deleted ? 'Khôi phục' : 'Xóa') + '</button>' +
+              supremeBtn +
+            '</div>'
+          : '';
+
+        const imgHtml = t.imageUrl ? '<img src="' + t.imageUrl + '" alt="Ảnh bài viết" class="max-h-64 w-auto rounded object-cover">' : '';
+        const strikeClass = t.deleted ? 'line-through' : '';
+
+        const commentsHtml = t.comments.map((c, cIdx) => {
+          const cBadge = c.isAdmin
+            ? '<button type="button" onclick="openPrivateChat(\'' + c.authorId + '\')" class="text-dark-tertiary font-mono text-label-sm admin-glow-badge px-gutter-xs rounded">★ ' + getDisplayNameById(c.authorId) + '</button>'
+            : '<button type="button" onclick="openPrivateChat(\'' + c.authorId + '\')" class="font-mono text-label-sm text-dark-primary">' + getDisplayNameById(c.authorId) + '</button>';
+          const delC = isViewerAdmin
+            ? '<button type="button" onclick="deleteComment(' + tIdx + ',' + cIdx + ')" class="text-dark-error font-label text-label-sm">Xóa</button>'
+            : '';
+          return '<div class="flex items-center justify-between gap-gutter-sm text-body-md bg-dark-surface-container-lowest/60 px-gutter-md py-gutter-xs rounded ' + strikeClass + '"><div>' + cBadge + ' <span class="text-dark-on-surface-variant">' + c.text + '</span></div>' + delC + '</div>';
+        }).join('');
+
+        const editorId = 'comment-editor-' + tIdx;
+        const counterId = 'comment-count-' + tIdx;
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-gutter-sm">' + authorBadge + adminControls + '</div>' +
+          '<h3 class="font-title text-title-lg text-dark-on-surface ' + strikeClass + '">' + t.title + '</h3>' +
+          '<div class="font-body text-body-md text-dark-on-surface-variant text-pretty ' + strikeClass + '">' + t.body + '</div>' +
+          imgHtml +
+          '<div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant/30">' +
+            commentsHtml +
+            '<form class="flex flex-col gap-gutter-xs mt-gutter-xs" onsubmit="addComment(event, ' + tIdx + ')">' +
+              '<div class="rounded-md border border-dark-outline-variant/60 bg-dark-surface-container-lowest overflow-hidden">' +
+                '<div class="flex flex-wrap items-center gap-1 px-gutter-sm py-gutter-xs border-b border-dark-outline-variant/40 bg-dark-surface-container-high/50">' +
+                  '<button type="button" onclick="execEditorCmd(\'' + editorId + '\',\'bold\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface font-bold text-label-sm">B</button>' +
+                  '<button type="button" onclick="execEditorCmd(\'' + editorId + '\',\'italic\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface italic text-label-sm">I</button>' +
+                  '<button type="button" onclick="execEditorCmd(\'' + editorId + '\',\'underline\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface underline text-label-sm">U</button>' +
+                  '<button type="button" onclick="execEditorCmd(\'' + editorId + '\',\'insertUnorderedList\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface text-label-sm">•</button>' +
+                  '<button type="button" onclick="execEditorCmd(\'' + editorId + '\',\'insertOrderedList\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface font-mono text-label-sm">1.</button>' +
+                  '<button type="button" onclick="execEditorCmd(\'' + editorId + '\',\'formatBlock\',\'blockquote\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface text-label-sm">"</button>' +
+                  '<button type="button" onclick="execEditorCmd(\'' + editorId + '\',\'formatBlock\',\'pre\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface font-mono text-label-sm">{}</button>' +
+                  '<button type="button" onclick="insertEditorLink(\'' + editorId + '\')" class="w-7 h-7 rounded border border-dark-outline-variant/40 text-dark-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">link</span></button>' +
+                '</div>' +
+                '<div id="' + editorId + '" contenteditable="true" data-placeholder="Viết bình luận (tối đa 25.000 ký tự)..." oninput="enforceEditorLimit(this, \'' + counterId + '\', 25000)" class="min-h-[64px] max-h-48 overflow-y-auto px-gutter-md py-gutter-xs font-body text-body-md text-dark-on-surface focus:outline-none"></div>' +
+                '<div class="px-gutter-md py-gutter-xs border-t border-dark-outline-variant/30 text-dark-outline font-mono text-label-sm"><span id="' + counterId + '" class="tabular-nums">0 / 25.000 ký tự</span></div>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-xs">' +
+                '<button type="submit" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-sm">Đăng bình luận</button>' +
+                '<button type="button" onclick="document.getElementById(\'' + editorId + '\').innerHTML=\'\';document.getElementById(\'' + counterId + '\').textContent=\'0 / 25.000 ký tự\';" class="px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high border border-dark-outline-variant/40 text-dark-on-surface font-label text-label-sm">Hủy</button>' +
+              '</div>' +
+            '</form>' +
+          '</div>';
+        list.appendChild(card);
+      });
+    }
+
+    function toggleHideTopic(idx) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      forumTopics[idx].hidden = !forumTopics[idx].hidden;
+      renderForum();
+    }
+
+    function deleteTopic(idx) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      forumTopics[idx].deleted = !forumTopics[idx].deleted;
+      renderForum();
+    }
+
+    function permanentDeleteTopic(idx) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      forumTopics.splice(idx, 1);
+      renderForum();
+    }
+
+    function addComment(e, tIdx) {
+      e.preventDefault();
+      if (!currentUser) {
+        navigateTo('auth');
+        return;
+      }
+      if (currentUser.mutedUntil && Date.now() < currentUser.mutedUntil) {
+        alert('Tài khoản đang bị tắt chat tạm thời.');
+        return;
+      }
+      const editor = document.getElementById('comment-editor-' + tIdx);
+      const plain = (editor.innerText || '').trim();
+      if (!plain) return;
+      if (plain.length > 25000) {
+        alert('Bình luận tối đa 25.000 ký tự.');
+        return;
+      }
+      forumTopics[tIdx].comments.push({
+        authorId: currentUser.id,
+        isAdmin: currentUser.isAdmin,
+        text: editor.innerHTML
+      });
+      renderForum();
+    }
+
+    function deleteComment(tIdx, cIdx) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      forumTopics[tIdx].comments.splice(cIdx, 1);
+      renderForum();
+    }
+
+    function renderAdminUsers() {
+      const list = document.getElementById('admin-users-list');
+      list.innerHTML = '';
+
+      if (adminAccounts.length === 0 || !(currentUser && currentUser.isAdmin)) {
+        const adminNote = document.createElement('div');
+        adminNote.className = 'rounded-md bg-dark-surface-container/60 border border-dark-outline-variant/40 p-gutter-md text-center font-body text-body-md text-dark-outline';
+        adminNote.textContent = 'Chỉ quản trị viên đã đăng nhập mới xem được danh sách này.';
+        list.appendChild(adminNote);
+        return;
+      }
+
+      if (users.length === 0) {
+        const note = document.createElement('div');
+        note.className = 'rounded-md bg-dark-surface-container/60 border border-dark-outline-variant/40 p-gutter-md text-center font-body text-body-md text-dark-outline';
+        note.textContent = 'Chưa có tài khoản sinh viên nào hoạt động.';
+        list.appendChild(note);
+        return;
+      }
+
+      users.forEach((u, idx) => {
+        const row = document.createElement('div');
+        row.className = 'rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+        row.innerHTML =
+          '<div><p class="font-mono text-mono-md text-dark-primary">' + u.name + '</p><p class="font-mono text-label-sm text-dark-outline">Tài khoản sinh viên</p></div>' +
+          '<div class="flex flex-wrap items-center gap-gutter-xs">' +
+            '<button type="button" onclick="muteTarget(\'user\', ' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">Tắt chat 5p</button>' +
+            '<button type="button" onclick="triggerScreenBlurFor(\'' + u.id + '\')" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-tertiary font-label text-label-sm">Làm mờ 15s</button>' +
+            '<button type="button" onclick="banTarget(\'user\', ' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Ban</button>' +
+          '</div>';
+        list.appendChild(row);
+      });
+    }
+
+    function muteTarget(kind, idOrIdx) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      if (kind !== 'user' || !users[idOrIdx]) return;
+      users[idOrIdx].mutedUntil = Date.now() + 5 * 60 * 1000;
+      alert('Đã tắt chat tài khoản ' + users[idOrIdx].name + ' trong 5 phút.');
+    }
+
+    function banTarget(kind, idOrIdx) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      if (kind !== 'user' || !users[idOrIdx]) return;
+      users.splice(idOrIdx, 1);
+      renderAdminUsers();
+    }
+
+    // Hàm khung, chưa có logic. Sẽ làm ở nhánh feature/auth khi có danh sách admin thật.
+    function restoreAdmin(id) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+    }
+
+    // Hàm khung, chưa có logic. Sẽ làm ở nhánh feature/auth khi có danh sách admin thật.
+    function permanentDeleteAdmin(id) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+    }
+
+    function triggerScreenBlurFor(targetId) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      const overlay = document.getElementById('screen-blur-overlay');
+      const countdownEl = document.getElementById('blur-countdown');
+      overlay.classList.remove('hidden');
+      let sec = 15;
+      countdownEl.textContent = 'Còn ' + sec + ' giây';
+      const timer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(timer);
+          overlay.classList.add('hidden');
+        } else {
+          countdownEl.textContent = 'Còn ' + sec + ' giây';
+        }
+      }, 1000);
+    }
+
+    // 1-on-1 Private Chat (Strictly between the two users; admin cannot view)
+    function openPrivateChat(peerId) {
+      if (!currentUser) {
+        navigateTo('auth');
+        return;
+      }
+      activeChatPeer = peerId;
+      document.getElementById('chat-peer-name').textContent = 'Chat riêng với ' + (isAdminId(peerId) ? '★ ' + getDisplayNameById(peerId) : getDisplayNameById(peerId));
+      document.getElementById('private-chat-drawer').classList.remove('hidden');
+      renderPrivateChat();
+    }
+
+    function closePrivateChat() {
+      document.getElementById('private-chat-drawer').classList.add('hidden');
+    }
+
+    function getChatKey(a, b) {
+      return [a, b].sort().join('__');
+    }
+
+    function renderPrivateChat() {
+      const box = document.getElementById('chat-messages-box');
+      const key = getChatKey(currentUser.id, activeChatPeer);
+      const msgs = privateChats[key] || [];
+      box.innerHTML = msgs.length === 0
+        ? '<p class="text-dark-outline text-center my-auto">Tin nhắn riêng tư — chỉ hai bạn nhìn thấy.</p>'
+        : msgs.map((m) => '<div class="rounded px-gutter-sm py-gutter-xs ' + (m.from === currentUser.id ? 'bg-dark-primary/20 text-dark-primary self-end' : 'bg-dark-surface-container-high text-dark-on-surface self-start') + '">' + m.text + '</div>').join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendPrivateMessage(e) {
+      e.preventDefault();
+      if (!currentUser || !activeChatPeer) return;
+      const input = document.getElementById('chat-msg-input');
+      const key = getChatKey(currentUser.id, activeChatPeer);
+      if (!privateChats[key]) privateChats[key] = [];
+      privateChats[key].push({ from: currentUser.id, text: input.value.trim() });
+      input.value = '';
+      renderPrivateChat();
+    }
+  </script>
+
+
+</body></html>
