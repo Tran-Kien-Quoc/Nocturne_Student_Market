@@ -10,27 +10,49 @@ Web mua bán nhỏ và diễn đàn, chạy trên InfinityFree bằng PHP và My
 
 ## 1. Lệnh nhắn cho AI (Stitch / ChatGPT / Claude...)
 
-**Lệnh này là gì?** Đây là đoạn chữ mình copy rồi dán vào đầu cuộc trò chuyện với AI, để AI hiểu dự án và viết code đúng quy định của nhóm. Mỗi người trong nhóm đều dùng đoạn này, để code của 5 người ăn khớp với nhau.
+**Lệnh này là gì?** Đây là đoạn chữ copy rồi dán vào đầu cuộc trò chuyện với AI. Lệnh chứa quy định chung của nhóm (tên bảng, tên cột, cách trả về dữ liệu) để code của 5 người ghép lại được với nhau.
 
-**Cách dùng:** copy toàn bộ đoạn trong khung dưới, dán vào AI, rồi thay dòng "File mình cần viết" và "Chức năng" bằng việc của mình.
+**Cách dùng:**
+1. Copy toàn bộ khung "PHẦN CHUNG" bên dưới, dán vào AI.
+2. Đính kèm `index.html` và `db.php` (lấy từ nhánh `main` trên GitHub).
+3. Copy thêm đúng khung "PHẦN RIÊNG" của mình, thay dòng `File mình cần viết` và `Chức năng` bằng việc của mình.
 
 ```
-Mình đang làm một web sinh viên bằng PHP và MySQL, chạy trên InfinityFree.
+=== PHẦN CHUNG ===
+Mình đang làm một web sinh viên bằng PHP 8.4 và MySQL, chạy trên InfinityFree.
 
 Quy tắc bắt buộc:
-1. Giao diện đã có sẵn trong file index.html. Không đổi layout, màu sắc hay tên class CSS.
+1. Giao diện đã có sẵn trong index.html. Không đổi layout, màu sắc, tên class CSS hay id. Không sửa index.html.
 2. Chỉ viết đúng file mình được giao. Không sửa file của người khác.
-3. Kết nối database bằng require_once 'db.php'. Không viết mật khẩu trong code.
-4. Tên bảng và tên cột phải đúng theo mục 4 bên dưới.
-5. Giao diện viết bằng tiếng Việt.
-6. Chỉ trả về một file hoàn chỉnh. Dòng đầu tiên là comment ghi tên người phụ trách và tên file.
+3. Kết nối database bằng require_once __DIR__ . '/db.php' và hàm get_pdo(). Không viết mật khẩu hay thông tin DB trong code.
+4. Dùng prepared statement (PDO) cho mọi câu SQL. Không nối chuỗi trực tiếp.
+5. Không in lỗi PHP ra màn hình. Bắt exception và trả về thông báo chung.
+6. Giao diện thông báo và comment viết bằng tiếng Việt.
+7. Chỉ trả về một file hoàn chỉnh. Dòng đầu tiên là comment: // tên-file.php - Tên người phụ trách (nhánh)
+8. Mọi file trả về dữ liệu dạng JSON, header Content-Type: application/json; charset=utf-8, theo mẫu: {"ok": true/false, "msg": "...", ...thêm trường riêng}.
 
-File mình cần viết: (điền tên file, ví dụ shop.php)
+Bảng dữ liệu (đã tạo sẵn trong MySQL, đúng tên cột):
+- users: id, seq_code, email, display_name, password_hash, role ('student' hoặc 'admin'), created_at
+- products: id, seller_code, name, price, image_data, created_at
+- cart_items: id, user_code, product_id, created_at
+- forum_topics: id, author_code, title, body, image_data, created_at
+- forum_comments: id, topic_id, author_code, body, created_at
+- private_messages: id, sender_code, receiver_code, body, created_at
+
+=== PHẦN RIÊNG ===
+File mình cần viết: (điền tên file)
+Người phụ trách và nhánh: (điền tên và nhánh)
+Các action (?action=...) cần có: (điền danh sách)
 Chức năng của file này: (điền mô tả ngắn)
 ```
 
----
-
+**Ví dụ phần riêng của thành viên 2 (Lâm, feature/auth):**
+```
+File mình cần viết: auth.php
+Người phụ trách và nhánh: Vũ Nguyễn Thiên Lâm (feature/auth)
+Các action (?action=...) cần có: csrf, register, login, logout, whoami
+Chức năng của file này: đăng ký tài khoản mới (mã sinh viên 3 chữ số, mật khẩu băm bằng password_hash), đăng nhập và đăng xuất bằng session, kiểm tra CSRF token, và kiểm tra trạng thái đăng nhập để giao diện hiện đúng quyền.
+```
 ## 2. Thành viên và nhiệm vụ
 
 | STT | Họ tên | Tài khoản GitHub | Nhiệm vụ | Nhánh |
