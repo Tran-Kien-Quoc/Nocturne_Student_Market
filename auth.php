@@ -198,7 +198,11 @@ try {
                 }
                 json_response(false, 'Mã sinh viên này đã tồn tại.');
             }
-
+            $nameStmt = $pdo->prepare('SELECT 1 FROM users WHERE display_name = :name LIMIT 1');
+            $nameStmt->execute([':name' => $displayName]);
+            if ($nameStmt->fetchColumn() !== false) {
+                json_response(false, 'Tên này đã có người dùng, hãy chọn tên khác.');
+            }
             // Băm mật khẩu bằng password_hash và gán quyền mặc định là student
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
             $role = 'student';
@@ -255,15 +259,16 @@ try {
 
             $pdo = get_pdo();
             // Dùng 2 placeholder riêng biệt vì db.php bật PDO::ATTR_EMULATE_PREPARES => false
-            $stmt = $pdo->prepare(
+                        $stmt = $pdo->prepare(
                 'SELECT id, seq_code, email, display_name, password_hash, role, is_banned
                  FROM users
-                 WHERE email = :email OR seq_code = :seq_code
+                 WHERE email = :email OR seq_code = :seq_code OR display_name = :display_name
                  LIMIT 1'
             );
             $stmt->execute([
                 ':email' => $identifier,
                 ':seq_code' => $identifier,
+                ':display_name' => $identifier,
             ]);
             $user = $stmt->fetch();
 
@@ -422,11 +427,37 @@ get_pdo()->prepare('UPDATE users SET last_seen = NOW() WHERE id = :id')->execute
                 'logged_in' => true,
                 'seq_code' => $currentUser['seq_code'],
                 'role' => $currentUser['role'],
+                'email' => $currentUser['email'],
                 'display_name' => $currentUser['display_name'],
                 'is_admin' => $currentUser['role'] === 'admin',
                 'user' => $currentUser,
                 'csrf_token' => $csrfToken,
             ]);
+        case 'update_profile':
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+                json_response(false, 'Phương thức không hợp lệ. Vui lòng dùng POST.');
+            }
+            if (!verify_csrf_token($data)) {
+                json_response(false, 'Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF).');
+            }
+            $sessionUser = $_SESSION['user'] ?? null;
+            if (!is_array($sessionUser) || empty($sessionUser['id'])) {
+                json_response(false, 'Bạn cần đăng nhập để cập nhật thông tin.');
+            }
+            $newName = trim((string) ($data['display_name'] ?? ''));
+            if (mb_strlen($newName) < 2 || mb_strlen($newName) > 100) {
+                json_response(false, 'Tên hiển thị phải từ 2 đến 100 ký tự.');
+            }
+            $pdo = get_pdo();
+            $dupStmt = $pdo->prepare('SELECT 1 FROM users WHERE display_name = :name AND id <> :id LIMIT 1');
+            $dupStmt->execute([':name' => $newName, ':id' => (int) $sessionUser['id']]);
+            if ($dupStmt->fetchColumn() !== false) {
+                json_response(false, 'Tên này đã có người dùng, hãy chọn tên khác.');
+            }
+            $updStmt = $pdo->prepare('UPDATE users SET display_name = :name WHERE id = :id');
+            $updStmt->execute([':name' => $newName, ':id' => (int) $sessionUser['id']]);
+            $_SESSION['user']['display_name'] = $newName;
+            json_response(true, 'Cập nhật thông tin thành công.', ['display_name' => $newName]);
         case 'forgot_request':
             if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
                 json_response(false, 'Phương thức không hợp lệ. Vui lòng dùng POST.');
