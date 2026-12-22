@@ -385,6 +385,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Right: Blurred Account Icon Button (visible ONLY when logged in) -->
+              <div id="notif-wrapper" class="relative pointer-events-auto hidden ml-auto mr-gutter-sm">
+        <button id="notif-bell-btn" type="button" aria-label="Thông báo" onclick="toggleNotifPanel()" class="relative w-10 h-10 rounded-full bg-dark-surface-container-low/80 border border-dark-outline-variant/50 flex items-center justify-center text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-dark-error text-dark-on-error text-[11px] font-mono flex items-center justify-center">0</span>
+        </button>
+        <div id="notif-panel" class="hidden absolute right-0 top-full pt-gutter-sm w-80">
+          <div class="rounded-md bg-dark-surface-container-low/95 border border-dark-outline-variant/50 p-gutter-xs shadow-[0_16px_40px_rgba(0,0,0,0.65)] flex flex-col gap-gutter-xs max-h-96 overflow-y-auto">
+            <div class="flex items-center justify-between px-gutter-md py-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface">Thông báo</span>
+              <button type="button" onclick="markAllNotifRead()" class="font-mono text-label-sm text-dark-primary">Đánh dấu đã đọc</button>
+            </div>
+            <div id="notif-list" class="flex flex-col gap-gutter-xs"></div>
+          </div>
+        </div>
+      </div>
       <div id="account-menu-wrapper" class="relative pointer-events-auto hidden">
         <button id="account-trigger-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Menu tài khoản" aria-haspopup="true" aria-expanded="false" aria-controls="account-dropdown-menu" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/55 border border-dark-outline-variant/40 text-dark-on-surface font-label text-label-lg glow-text transition-all duration-hover-glow ease-hover-glow hover:text-dark-primary hover:border-dark-primary/60 hover:shadow-[0_0_20px_rgba(56,189,248,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
           <span id="header-avatar-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
@@ -450,7 +465,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
               <span data-design-text-token="label-lg">Khám phá Shop</span>
             </button>
-            <button type="button" onclick="navigateTo(&#39;auth&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_24px_rgba(0,245,255,0.55)]">
+            <button id="home-auth-btn" type="button" onclick="navigateTo(&#39;auth&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_24px_rgba(0,245,255,0.55)]">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
               <span data-design-text-token="label-lg">Đăng nhập / Đăng ký</span>
             </button>
@@ -521,12 +536,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- VIEW 4: LIÊN HỆ (Exact required centered copy) -->
-      <section id="view-contact" class="page-view hidden flex flex-col items-center justify-center text-center py-section">
+            <section id="view-contact" class="page-view hidden flex flex-col items-center justify-center text-center py-section gap-gutter-xl">
         <article class="w-full max-w-md rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
           <span class="material-symbols-outlined text-[28px] text-dark-primary">school</span>
           <div class="flex flex-col items-center gap-gutter-sm text-center">
             <p class="font-mono text-mono-md text-dark-primary tabular-nums glow-text" data-design-text-token="mono-md">126000492</p>
             <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Trần Kiến Quốc</h1>
+            <p class="font-mono text-mono-md text-dark-on-surface-variant glow-text" data-design-text-token="mono-md">26CT111</p>
+            <p class="font-body text-body-lg text-dark-on-surface-variant glow-text" data-design-text-token="body-lg">ngành công nghệ thông tin</p>
+          </div>
+        </article>
+        <article class="w-full max-w-md rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
+          <span class="material-symbols-outlined text-[28px] text-dark-primary">school</span>
+          <div class="flex flex-col items-center gap-gutter-sm text-center">
+            <p class="font-mono text-mono-md text-dark-primary tabular-nums glow-text" data-design-text-token="mono-md">126000717</p>
+            <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Vũ Nguyễn Thiên Lâm</h1>
+            <p class="font-mono text-mono-md text-dark-on-surface-variant glow-text" data-design-text-token="mono-md">26CT111</p>
+            <p class="font-body text-body-lg text-dark-on-surface-variant glow-text" data-design-text-token="body-lg">ngành công nghệ thông tin</p>
+          </div>
+        </article>
+        <article class="w-full max-w-md rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
+          <span class="material-symbols-outlined text-[28px] text-dark-primary">school</span>
+          <div class="flex flex-col items-center gap-gutter-sm text-center">
+            <p class="font-mono text-mono-md text-dark-primary tabular-nums glow-text" data-design-text-token="mono-md">126000679</p>
+            <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Nguyễn Trần Gia Bảo</h1>
+            <p class="font-mono text-mono-md text-dark-on-surface-variant glow-text" data-design-text-token="mono-md">26CT111</p>
+            <p class="font-body text-body-lg text-dark-on-surface-variant glow-text" data-design-text-token="body-lg">ngành công nghệ thông tin</p>
+          </div>
+        </article>
+        <article class="w-full max-w-md rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
+          <span class="material-symbols-outlined text-[28px] text-dark-primary">school</span>
+          <div class="flex flex-col items-center gap-gutter-sm text-center">
+            <p class="font-mono text-mono-md text-dark-primary tabular-nums glow-text" data-design-text-token="mono-md">126000676</p>
+            <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Đoàn Trúc Như</h1>
+            <p class="font-mono text-mono-md text-dark-on-surface-variant glow-text" data-design-text-token="mono-md">26CT111</p>
+            <p class="font-body text-body-lg text-dark-on-surface-variant glow-text" data-design-text-token="body-lg">ngành công nghệ thông tin</p>
+          </div>
+        </article>
+        <article class="w-full max-w-md rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
+          <span class="material-symbols-outlined text-[28px] text-dark-primary">school</span>
+          <div class="flex flex-col items-center gap-gutter-sm text-center">
+            <p class="font-mono text-mono-md text-dark-primary tabular-nums glow-text" data-design-text-token="mono-md">126000276</p>
+            <h1 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Nguyễn Vũ Minh Quân</h1>
             <p class="font-mono text-mono-md text-dark-on-surface-variant glow-text" data-design-text-token="mono-md">26CT111</p>
             <p class="font-body text-body-lg text-dark-on-surface-variant glow-text" data-design-text-token="body-lg">ngành công nghệ thông tin</p>
           </div>
@@ -568,7 +619,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_20px_rgba(142,213,255,0.45)]">
               <span data-design-text-token="label-lg">Vào hệ thống</span>
             </button>
+            <button type="button" onclick="showForgotForm()" class="self-end font-label text-label-sm text-dark-primary hover:underline">Quên mật khẩu?</button>
           </form>
+                      <div id="forgot-section" class="hidden flex flex-col gap-gutter-md">
+            <p class="font-title text-title-md text-dark-on-surface">Quên mật khẩu</p>
+            <form id="forgot-request-form" class="flex flex-col gap-gutter-md" onsubmit="handleForgotRequest(event)">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-dark-on-surface">Email đã đăng ký</span>
+                <input id="forgot-email" type="email" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus:outline-none">
+              </label>
+              <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Gửi mã xác nhận</button>
+            </form>
+            <form id="forgot-reset-fields" class="hidden flex flex-col gap-gutter-md" onsubmit="handleForgotReset(event)">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-dark-on-surface">Mã xác nhận (6 số)</span>
+                <input id="forgot-code" type="text" inputmode="numeric" maxlength="6" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-dark-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-dark-on-surface">Mật khẩu mới</span>
+                <input id="forgot-new-password" type="password" minlength="6" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-dark-on-surface">Nhập lại mật khẩu mới</span>
+                <input id="forgot-confirm-password" type="password" minlength="6" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus:outline-none">
+              </label>
+              <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Đặt lại mật khẩu</button>
+            </form>
+            <p id="forgot-msg" class="hidden font-body text-body-md"></p>
+            <button type="button" onclick="backToLoginForm()" class="font-label text-label-lg text-dark-primary hover:underline">← Quay lại đăng nhập</button>
+          </div>
 
           <!-- Register Form -->
           <form id="register-form" class="hidden flex flex-col gap-gutter-md" onsubmit="handleRegister(event)">
@@ -721,6 +800,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-lg">Lưu thông tin tài khoản</span>
             </button>
           </form>
+            
+          <form class="flex flex-col gap-gutter-md border-t border-dark-outline-variant/30 pt-gutter-md" onsubmit="handleChangePassword(event)">
+            <p class="font-title text-title-md text-dark-on-surface">Đổi mật khẩu</p>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface">Mật khẩu cũ</span>
+              <input id="old-password-input" type="password" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface">Mật khẩu mới</span>
+              <input id="new-password-input" type="password" minlength="6" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-dark-on-surface">Nhập lại mật khẩu mới</span>
+              <input id="confirm-password-input" type="password" minlength="6" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            </label>
+
+            <p id="password-save-msg" class="hidden font-body text-body-md"></p>
+
+            <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Đổi mật khẩu</span>
+            </button>
+          </form>
         </div>
       </section>
 
@@ -802,9 +906,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="view-admin-users" class="page-view hidden flex flex-col gap-gutter-lg max-w-3xl mx-auto w-full">
         <div class="flex flex-col gap-gutter-xs">
           <h1 class="font-display text-display-lg text-dark-tertiary glow-text" data-design-text-token="display-lg">Danh sách người dùng</h1>
-          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-            Chỉ hiển thị các tài khoản sinh viên đang hoạt động (không hiển thị tài khoản đã xóa).
-          </p>
         </div>
 
         <div id="admin-users-list" class="flex flex-col gap-gutter-md"></div>
@@ -947,11 +1048,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     });
 
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      currentUser = null;
-      syncAuthUI();
-      navigateTo('home');
-    });
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+  try {
+    await fetch('auth.php?action=logout', { credentials: 'same-origin' });
+  } catch (e) {}
+  currentUser = null;
+  syncAuthUI();
+  navigateTo('home');
+});
 
     // 2s Flash -> Dark Sweep -> Slow Content Reveal Transition
     function navigateTo(viewName) {
@@ -1068,6 +1172,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function getDisplayNameById(id) {
+      if (knownNames[id]) return knownNames[id];
       const adm = adminAccounts.find((a) => a.id === id);
       if (adm) return adm.name;
       const usr = users.find((u) => u.id === id);
@@ -1076,6 +1181,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // Đăng nhập qua auth.php (feature/auth).
+          function showForgotForm() {
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('forgot-section').classList.remove('hidden');
+    }
+
+    function backToLoginForm() {
+      document.getElementById('forgot-section').classList.add('hidden');
+      document.getElementById('forgot-reset-fields').classList.add('hidden');
+      document.getElementById('forgot-msg').classList.add('hidden');
+      document.getElementById('login-form').classList.remove('hidden');
+    }
+
+    async function handleForgotRequest(e) {
+      e.preventDefault();
+      const msg = document.getElementById('forgot-msg');
+      const fd = new FormData();
+      fd.append('email', document.getElementById('forgot-email').value.trim());
+      fd.append('csrf_token', await getCsrfToken());
+      const data = await apiCall('auth.php?action=forgot_request', { method: 'POST', body: fd });
+      msg.textContent = data.msg || 'Gửi mã thất bại.';
+      msg.className = 'font-body text-body-md ' + (data.ok ? 'text-success' : 'text-dark-error');
+      msg.classList.remove('hidden');
+      if (data.ok) document.getElementById('forgot-reset-fields').classList.remove('hidden');
+    }
+
+    async function handleForgotReset(e) {
+      e.preventDefault();
+      const msg = document.getElementById('forgot-msg');
+      const fd = new FormData();
+      fd.append('email', document.getElementById('forgot-email').value.trim());
+      fd.append('code', document.getElementById('forgot-code').value.trim());
+      fd.append('new_password', document.getElementById('forgot-new-password').value);
+      fd.append('confirm_password', document.getElementById('forgot-confirm-password').value);
+      fd.append('csrf_token', await getCsrfToken());
+      const data = await apiCall('auth.php?action=forgot_reset', { method: 'POST', body: fd });
+      msg.textContent = data.msg || 'Đặt lại mật khẩu thất bại.';
+      msg.className = 'font-body text-body-md ' + (data.ok ? 'text-success' : 'text-dark-error');
+      msg.classList.remove('hidden');
+      if (data.ok) setTimeout(backToLoginForm, 2000);
+    }
     async function handleLogin(e) {
       e.preventDefault();
       const uname = document.getElementById('login-username').value.trim();
@@ -1117,6 +1262,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     // Chỉ hoạt động khi có đăng nhập thật ở auth.php, hiện tại là khung chờ
     function syncAuthUI() {
+        document.getElementById('notif-wrapper')?.classList.toggle('hidden', !currentUser);
+        document.getElementById('home-auth-btn')?.classList.toggle('hidden', !!currentUser);
       const accountWrapper = document.getElementById('account-menu-wrapper');
       const navAuth = document.getElementById('nav-auth-item');
       const adminUsersItem = document.getElementById('admin-users-nav-item');
@@ -1167,7 +1314,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       msg.textContent = 'Đã cập nhật thông tin tài khoản.';
       msg.classList.remove('hidden');
     }
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const msg = document.getElementById('password-save-msg');
+      const fd = new FormData();
+      fd.append('old_password', document.getElementById('old-password-input').value);
+      fd.append('new_password', document.getElementById('new-password-input').value);
+      fd.append('confirm_password', document.getElementById('confirm-password-input').value);
+      fd.append('csrf_token', await getCsrfToken());
 
+      const data = await apiCall('auth.php?action=change_password', { method: 'POST', body: fd });
+      msg.textContent = data.msg || 'Đổi mật khẩu thất bại.';
+      msg.className = 'font-body text-body-md ' + (data.ok ? 'text-success' : 'text-dark-error');
+      msg.classList.remove('hidden');
+      if (data.ok) e.target.reset();
+    }
     function handleAvatarUpload(e) {
       const file = e.target.files[0];
       if (!file || !currentUser) return;
@@ -1176,8 +1337,85 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const box = document.getElementById('profile-avatar-box');
       box.innerHTML = '<img src="' + url + '" alt="Avatar" class="w-full h-full object-cover">';
     }
+    async function apiCall(url, options = {}) {
+      try {
+        const res = await fetch(url, { credentials: 'same-origin', ...options });
+        return await res.json();
+      } catch (err) {
+        return { ok: false, msg: 'Không kết nối được máy chủ.' };
+      }
+    }
 
-    function handlePostItem(e) {
+    async function getCsrfToken() {
+      const d = await apiCall('auth.php?action=csrf');
+      return d.csrf_token || d.token || '';
+    }
+
+        async function renderShop() {
+      const empty = document.getElementById('shop-empty-state');
+      const grid = document.getElementById('shop-grid');
+
+      await loadBannedCodes();
+      const data = await apiCall('shop.php?action=list');
+      products.length = 0;
+      if (data.ok) {
+        data.products.forEach((p) => products.push({
+          id: Number(p.id),
+          name: p.name,
+          price: Number(p.price),
+          sellerCode: p.seller_code,
+          sellerName: p.seller_name || p.seller_code,
+          sellerIsAdmin: p.seller_role === 'admin'
+        }));
+      }
+
+      grid.innerHTML = '';
+      if (products.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      products.forEach((p) => {
+        const card = document.createElement('article');
+        card.className = 'rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-lg h-full';
+
+             const sellerBtn = '<button type="button" onclick="openPrivateChat(\'' + p.sellerCode + '\')" class="underline decoration-dotted underline-offset-2 hover:text-dark-primary">' + nameHtml(p.sellerCode, p.sellerName) + '</button>';
+        const sellerLine = p.sellerIsAdmin
+          ? '<p class="font-mono text-label-sm text-dark-tertiary glow-gold">Người bán: ★ ' + sellerBtn + '</p>'
+          : '<p class="font-mono text-label-sm text-dark-outline">Người bán: ' + sellerBtn + '</p>';
+
+        const adminBtn = currentUser && currentUser.isAdmin
+          ? '<button type="button" onclick="removeProduct(' + p.id + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Gỡ hàng</button>'
+          : '';
+
+        card.innerHTML =
+          '<div class="relative w-full h-40 rounded bg-dark-surface-container-lowest flex items-center justify-center text-dark-outline">' +
+            '<span class="material-symbols-outlined text-[32px]">image</span>' +
+            '<img id="shop-img-' + p.id + '" alt="" class="absolute inset-0 w-full h-40 object-cover rounded">' +
+          '</div>' +
+          '<div class="flex flex-col gap-gutter-xs flex-1 pt-gutter-xs">' +
+            '<h3 class="font-title text-title-md text-dark-on-surface">' + escAdminText(p.name) + '</h3>' +
+            '<p class="font-mono text-mono-md text-dark-primary tabular-nums">' + p.price.toLocaleString('vi-VN') + ' đ</p>' +
+            sellerLine +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant/30">' +
+            '<button type="button" onclick="buyProduct(' + p.id + ')" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Thêm vào giỏ</button>' +
+            adminBtn +
+          '</div>';
+        grid.appendChild(card);
+
+        apiCall('shop.php?action=product_image&product_id=' + p.id).then((img) => {
+          const imgEl = document.getElementById('shop-img-' + p.id);
+          if (imgEl && img.ok && img.image_data) {
+            imgEl.src = img.image_data;
+          } else if (imgEl) {
+            imgEl.remove();
+          }
+        });
+      });
+    }
+    async function handlePostItem(e) {
       e.preventDefault();
       if (!currentUser) {
         navigateTo('auth');
@@ -1186,77 +1424,116 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const name = document.getElementById('item-name-input').value.trim();
       const price = Number(document.getElementById('item-price-input').value);
       const file = document.getElementById('item-image-input').files[0];
-      const imgUrl = file ? URL.createObjectURL(file) : null;
 
-      products.unshift({
-        id: 'item-' + Date.now(),
-        name,
-        price,
-        imageUrl: imgUrl,
-        sellerId: currentUser.id,
-        sellerIsAdmin: currentUser.isAdmin,
-        persistent: currentUser.isAdmin
-      });
+      const fd = new FormData();
+      fd.append('action', 'create');
+      fd.append('name', name);
+      fd.append('price', String(price));
+      if (file) fd.append('image', file);
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('shop.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Đăng bán thất bại.');
+        return;
+      }
       e.target.reset();
       navigateTo('shop');
     }
 
-    function renderShop() {
-      const empty = document.getElementById('shop-empty-state');
-      const grid = document.getElementById('shop-grid');
-      grid.innerHTML = '';
-
-      if (products.length === 0) {
-        empty.classList.remove('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-
-      products.forEach((p, idx) => {
-        const card = document.createElement('article');
-        card.className = 'rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-lg h-full';
-        const media = p.imageUrl
-          ? '<img src="' + p.imageUrl + '" alt="' + p.name + '" class="w-full h-40 object-cover rounded">'
-          : '<div class="w-full h-40 rounded bg-dark-surface-container-lowest flex items-center justify-center text-dark-outline"><span class="material-symbols-outlined text-[32px]">image</span></div>';
-
-        const adminBtn = currentUser && currentUser.isAdmin
-          ? '<button type="button" onclick="removeProduct(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Gỡ hàng</button>'
-          : '';
-
-        const sellerLine = p.sellerIsAdmin
-          ? '<p class="font-mono text-label-sm text-dark-tertiary glow-gold">Người bán: ★ ' + getDisplayNameById(p.sellerId) + ' · Giữ nguyên</p>'
-          : '<p class="font-mono text-label-sm text-dark-outline">Người bán: ' + getDisplayNameById(p.sellerId) + '</p>';
-
-        card.innerHTML = media +
-          '<div class="flex flex-col gap-gutter-xs flex-1 pt-gutter-xs">' +
-            '<h3 class="font-title text-title-md text-dark-on-surface">' + p.name + '</h3>' +
-            '<p class="font-mono text-mono-md text-dark-primary tabular-nums">' + p.price.toLocaleString('vi-VN') + ' đ</p>' +
-            sellerLine +
-          '</div>' +
-          '<div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant/30">' +
-            '<button type="button" onclick="buyProduct(' + idx + ')" class="px-gutter-md py-gutter-xs rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">Thêm vào giỏ</button>' +
-            adminBtn +
-          '</div>';
-        grid.appendChild(card);
-      });
-    }
-
-    function buyProduct(idx) {
+    async function buyProduct(productId) {
       if (!currentUser) {
         navigateTo('auth');
         return;
       }
-      cartItems.push({ ...products[idx], selected: true });
+      const fd = new FormData();
+      fd.append('action', 'add_to_cart');
+      fd.append('product_id', String(productId));
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('shop.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Không thêm được vào giỏ.');
+        return;
+      }
       navigateTo('cart');
     }
 
-    function removeProduct(idx) {
+    async function removeProduct(productId) {
       if (!(currentUser && currentUser.isAdmin)) return;
-      // In Shop: admin removing an item permanently deletes it
-      products.splice(idx, 1);
+      const fd = new FormData();
+      fd.append('action', 'delete');
+      fd.append('product_id', String(productId));
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('shop.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Không gỡ được sản phẩm.');
+        return;
+      }
       renderShop();
     }
 
+    async function removeFromCart(idx) {
+      const item = cartItems[idx];
+      if (!item) return;
+      const fd = new FormData();
+      fd.append('action', 'remove_from_cart');
+      fd.append('cart_item_id', String(item.cartItemId));
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('shop.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Không loại bỏ được mặt hàng.');
+        return;
+      }
+      renderCart();
+    }
+
+    async function renderCart() {
+      const box = document.getElementById('cart-items-list');
+      cartItems.length = 0;
+
+      if (!currentUser) {
+        box.innerHTML = '<p class="font-body text-body-md text-dark-outline">Đăng nhập để xem giỏ hàng của bạn.</p>';
+        updateCartSummary();
+        return;
+      }
+
+      const data = await apiCall('shop.php?action=cart');
+      if (data.ok) {
+        data.items.forEach((it) => cartItems.push({
+          cartItemId: Number(it.cart_item_id),
+          productId: Number(it.product_id),
+          name: it.name,
+          price: Number(it.price),
+          selected: true
+        }));
+      }
+
+      box.innerHTML = '';
+      if (cartItems.length === 0) {
+        box.innerHTML = '<p class="font-body text-body-md text-dark-outline">Giỏ hàng chưa có mặt hàng nào.</p>';
+        updateCartSummary();
+        return;
+      }
+
+      cartItems.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'rounded bg-dark-surface-container/70 border border-dark-outline-variant/40 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
+        row.innerHTML =
+          '<label class="flex items-center gap-gutter-sm cursor-pointer">' +
+            '<input type="checkbox" ' + (item.selected ? 'checked' : '') + ' onchange="toggleCartItem(' + idx + ', this.checked)" class="rounded border-dark-outline-variant bg-dark-surface-container-lowest text-dark-primary">' +
+            '<div><p class="font-title text-title-md text-dark-on-surface">' + escAdminText(item.name) + '</p><p class="font-mono text-label-sm text-dark-primary tabular-nums">' + item.price.toLocaleString('vi-VN') + ' đ</p></div>' +
+          '</label>' +
+          '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="font-mono text-label-sm text-dark-tertiary">Chưa thanh toán</span>' +
+            '<button type="button" onclick="removeFromCart(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Loại bỏ khỏi giỏ hàng</button>' +
+          '</div>';
+        box.appendChild(row);
+      });
+      updateCartSummary();
+    }
     function updateCartSummary() {
       const total = cartItems.reduce((sum, item) => sum + (item.selected ? item.price : 0), 0);
       const totalEl = document.getElementById('cart-selected-total');
@@ -1274,13 +1551,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (cartItems[idx]) cartItems[idx].selected = checked;
       updateCartSummary();
     }
-
-    function removeFromCart(idx) {
-      cartItems.splice(idx, 1);
-      renderCart();
-    }
-
-    function bulkCheckoutCart() {
+    async function bulkCheckoutCart() {
       const selected = cartItems.filter((i) => i.selected);
       const fb = document.getElementById('cart-checkout-feedback');
       if (selected.length === 0) {
@@ -1288,39 +1559,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         fb.classList.remove('hidden');
         return;
       }
-      const method = document.getElementById('cart-payment-method').value;
-      const bankNote = document.getElementById('cart-bank-account').value.trim();
-      const total = selected.reduce((s, i) => s + i.price, 0);
-      fb.textContent = 'Đã ghi nhận yêu cầu thanh toán hàng loạt ' + selected.length + ' món (' + total.toLocaleString('vi-VN') + ' đ) qua ' + method + (bankNote ? ' [' + bankNote + ']' : '') + ' — nhưng web test không thu tiền thật nha!';
+      const fd = new FormData();
+      fd.append('action', 'checkout');
+      selected.forEach((i) => fd.append('cart_item_ids[]', String(i.cartItemId)));
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('shop.php', { method: 'POST', body: fd });
+      fb.textContent = (data.msg || 'Thanh toán thất bại.') + ' (thanh toán thử nghiệm, không thu tiền thật)';
       fb.classList.remove('hidden');
+      if (data.ok) renderCart();
     }
-
-    function renderCart() {
-      // Dữ liệu tạm trong bộ nhớ, sẽ thay bằng database ở nhánh feature/forum và feature/shop
-      const box = document.getElementById('cart-items-list');
-      box.innerHTML = '';
-      if (cartItems.length === 0) {
-        box.innerHTML = '<p class="font-body text-body-md text-dark-outline">Giỏ hàng chưa có mặt hàng nào.</p>';
-        updateCartSummary();
-        return;
-      }
-      cartItems.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'rounded bg-dark-surface-container/70 border border-dark-outline-variant/40 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
-        row.innerHTML =
-          '<label class="flex items-center gap-gutter-sm cursor-pointer">' +
-            '<input type="checkbox" ' + (item.selected ? 'checked' : '') + ' onchange="toggleCartItem(' + idx + ', this.checked)" class="rounded border-dark-outline-variant bg-dark-surface-container-lowest text-dark-primary">' +
-            '<div><p class="font-title text-title-md text-dark-on-surface">' + item.name + '</p><p class="font-mono text-label-sm text-dark-primary tabular-nums">' + item.price.toLocaleString('vi-VN') + ' đ</p></div>' +
-          '</label>' +
-          '<div class="flex items-center gap-gutter-sm">' +
-            '<span class="font-mono text-label-sm text-dark-tertiary">Chưa thanh toán</span>' +
-            '<button type="button" onclick="removeFromCart(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Loại bỏ khỏi giỏ hàng</button>' +
-          '</div>';
-        box.appendChild(row);
-      });
-      updateCartSummary();
-    }
-
     // Rich-text editor helpers (25.000 character limit for Forum Topics & Comments only)
     function execEditorCmd(editorId, cmd, val) {
       const el = document.getElementById(editorId);
@@ -1356,8 +1604,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('topic-composer').classList.toggle('hidden');
     }
 
-    function handleCreateTopic(e) {
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleCreateTopic(e) {
       e.preventDefault();
+      if (!currentUser) {
+        navigateTo('auth');
+        return;
+      }
       const title = document.getElementById('topic-title-input').value.trim();
       const editor = document.getElementById('topic-body-editor');
       const plainText = (editor.innerText || '').trim();
@@ -1369,38 +1630,140 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         alert('Nội dung tối đa 25.000 ký tự.');
         return;
       }
-      const bodyHtml = editor.innerHTML;
       const file = document.getElementById('topic-image-input').files[0];
-      const imgUrl = file ? URL.createObjectURL(file) : null;
 
-      forumTopics.unshift({
-        id: 'topic-' + Date.now(),
-        authorId: currentUser.id,
-        isAdmin: currentUser.isAdmin,
-        persistent: currentUser.isAdmin,
-        title,
-        body: bodyHtml,
-        imageUrl: imgUrl,
-        hidden: false,
-        deleted: false,
-        comments: []
-      });
+      const fd = new FormData();
+      fd.append('action', 'create_topic');
+      fd.append('title', title);
+      fd.append('body', editor.innerHTML);
+      if (file) fd.append('image_data', await readFileAsDataURL(file));
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('forum.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Đăng chủ đề thất bại.');
+        return;
+      }
       e.target.reset();
       editor.innerHTML = '';
       document.getElementById('topic-char-count').textContent = '0 / 25.000 ký tự';
       document.getElementById('topic-composer').classList.add('hidden');
       renderForum();
     }
+    const knownNames = {};
+    async function togglePinTopic(topicId) {
+      if (!(currentUser && currentUser.isAdmin)) return;
+      const fd = new FormData();
+      fd.append('action', 'toggle_pin');
+      fd.append('topic_id', String(topicId));
+      fd.append('csrf_token', await getCsrfToken());
+      const data = await apiCall('forum.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Không ghim được chủ đề.');
+        return;
+      }
+      renderForum();
+    }
+    async function renderForum() {
+      await loadBannedCodes();
+      const data = await apiCall('forum.php?action=list_topics');
+      forumTopics.length = 0;
+      if (data.ok) {
+        for (const t of data.topics) {
+          knownNames[t.author_code] = t.author_name;
+          const detail = await apiCall('forum.php?action=get_topic&topic_id=' + t.id);
+          if (!detail.ok) continue;
+          const topic = detail.topic;
+          knownNames[topic.author_code] = topic.author_name;
+          const comments = detail.comments.map((c) => {
+            knownNames[c.author_code] = c.author_name;
+            return { id: c.id, authorId: c.author_code, isAdmin: c.author_role === 'admin', text: c.body };
+          });
+          forumTopics.push({
+            id: topic.id,
+            authorId: topic.author_code,
+            isAdmin: topic.author_role === 'admin',
+            persistent: topic.author_role === 'admin',
+            pinned: !!t.is_pinned,
+            title: topic.title,
+            body: topic.body,
+            imageUrl: topic.image_data,
+            hidden: Boolean(Number(t.is_hidden)),
+            deleted: false,
+            comments
+          });
+        }
+      }
+      renderForumCards();
+      if (pendingFocusCommentId) {
+        focusComment(pendingFocusCommentId);
+        pendingFocusCommentId = null;
+      }
+    }
+    async function loadPrivateHistory(peerId) {
+      const data = await apiCall('forum.php?action=get_messages&with_code=' + encodeURIComponent(peerId));
+      if (!data.ok) return;
+      const key = getChatKey(currentUser.id, peerId);
+      privateChats[key] = data.messages.map((m) => ({ from: m.sender_code, text: m.body }));
+    }
 
-    function renderForum() {
-      // Dữ liệu tạm trong bộ nhớ, sẽ thay bằng database ở nhánh feature/forum và feature/shop
+    async function openPrivateChat(peerId) {
+      if (!currentUser) {
+        navigateTo('auth');
+        return;
+      }
+      if (peerId === currentUser.id) {
+        alert('Không thể nhắn tin cho chính mình.');
+        return;
+      }
+      await loadBannedCodes();
+      activeChatPeer = peerId;
+      document.getElementById('chat-peer-name').innerHTML = 'Chat riêng với ' + (isAdminId(peerId) ? '★ ' : '') + nameHtml(peerId, getDisplayNameById(peerId));
+      document.getElementById('private-chat-drawer').classList.remove('hidden');
+      await loadPrivateHistory(peerId);
+      renderPrivateChat();
+      loadNotifications();
+    }
+
+    function renderPrivateChat() {
+      const box = document.getElementById('chat-messages-box');
+      const key = getChatKey(currentUser.id, activeChatPeer);
+      const msgs = privateChats[key] || [];
+      box.innerHTML = msgs.length === 0
+        ? '<p class="text-dark-outline text-center my-auto">Tin nhắn riêng tư — chỉ hai bạn nhìn thấy.</p>'
+        : msgs.map((m) => '<div class="rounded px-gutter-sm py-gutter-xs ' + (m.from === currentUser.id ? 'bg-dark-primary/20 text-dark-primary self-end' : 'bg-dark-surface-container-high text-dark-on-surface self-start') + '">' + escAdminText(m.text) + '</div>').join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendPrivateMessage(e) {
+      e.preventDefault();
+      if (!currentUser || !activeChatPeer) return;
+      const input = document.getElementById('chat-msg-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const fd = new FormData();
+      fd.append('action', 'send_message');
+      fd.append('receiver_code', activeChatPeer);
+      fd.append('body', text);
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('forum.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Gửi tin nhắn thất bại.');
+        return;
+      }
+      input.value = '';
+      await loadPrivateHistory(activeChatPeer);
+      renderPrivateChat();
+    }
+              function renderForumCards() {
       const list = document.getElementById('forum-list');
       list.innerHTML = '';
       const isViewerAdmin = Boolean(currentUser && currentUser.isAdmin);
       const isViewerSupreme = Boolean(currentUser && currentUser.isSupremeAdmin);
 
       forumTopics.forEach((t, tIdx) => {
-        // Only admins can see hidden or soft-deleted topics
         if ((t.hidden || t.deleted) && !isViewerAdmin) return;
 
         const card = document.createElement('article');
@@ -1410,8 +1773,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         card.className = 'rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-md ' + stateClasses;
 
         const authorBadge = t.isAdmin
-          ? '<button type="button" onclick="openPrivateChat(\'' + t.authorId + '\')" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container/25 border border-dark-tertiary text-dark-tertiary font-mono text-label-sm admin-glow-badge">★ ' + getDisplayNameById(t.authorId) + '</button>'
-          : '<button type="button" onclick="openPrivateChat(\'' + t.authorId + '\')" class="font-mono text-label-sm text-dark-primary hover:underline">' + getDisplayNameById(t.authorId) + '</button>';
+          ? '<button type="button" onclick="openPrivateChat(\'' + t.authorId + '\')" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container/25 border border-dark-tertiary text-dark-tertiary font-mono text-label-sm admin-glow-badge">★ ' + nameHtml(t.authorId, getDisplayNameById(t.authorId)) + '</button>'
+          : '<button type="button" onclick="openPrivateChat(\'' + t.authorId + '\')" class="font-mono text-label-sm text-dark-primary hover:underline">' + nameHtml(t.authorId, getDisplayNameById(t.authorId)) + '</button>';
 
         const supremeBtn = isViewerSupreme
           ? '<button type="button" onclick="permanentDeleteTopic(' + tIdx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error text-dark-on-error font-label text-label-sm">Xóa vĩnh viễn</button>'
@@ -1424,25 +1787,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               supremeBtn +
             '</div>'
           : '';
-
+        const ownerDeleteBtn = (!isViewerAdmin && currentUser && t.authorId === currentUser.id)
+          ? '<button type="button" onclick="deleteTopic(' + tIdx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Xóa</button>'
+          : '';
         const imgHtml = t.imageUrl ? '<img src="' + t.imageUrl + '" alt="Ảnh bài viết" class="max-h-64 w-auto rounded object-cover">' : '';
         const strikeClass = t.deleted ? 'line-through' : '';
 
         const commentsHtml = t.comments.map((c, cIdx) => {
           const cBadge = c.isAdmin
-            ? '<button type="button" onclick="openPrivateChat(\'' + c.authorId + '\')" class="text-dark-tertiary font-mono text-label-sm admin-glow-badge px-gutter-xs rounded">★ ' + getDisplayNameById(c.authorId) + '</button>'
-            : '<button type="button" onclick="openPrivateChat(\'' + c.authorId + '\')" class="font-mono text-label-sm text-dark-primary">' + getDisplayNameById(c.authorId) + '</button>';
-          const delC = isViewerAdmin
+            ? '<button type="button" onclick="openPrivateChat(\'' + c.authorId + '\')" class="text-dark-tertiary font-mono text-label-sm admin-glow-badge px-gutter-xs rounded">★ ' + nameHtml(c.authorId, getDisplayNameById(c.authorId)) + '</button>'
+            : '<button type="button" onclick="openPrivateChat(\'' + c.authorId + '\')" class="font-mono text-label-sm text-dark-primary">' + nameHtml(c.authorId, getDisplayNameById(c.authorId)) + '</button>';
+          const delC = (isViewerAdmin || (currentUser && c.authorId === currentUser.id))
             ? '<button type="button" onclick="deleteComment(' + tIdx + ',' + cIdx + ')" class="text-dark-error font-label text-label-sm">Xóa</button>'
             : '';
-          return '<div class="flex items-center justify-between gap-gutter-sm text-body-md bg-dark-surface-container-lowest/60 px-gutter-md py-gutter-xs rounded ' + strikeClass + '"><div>' + cBadge + ' <span class="text-dark-on-surface-variant">' + c.text + '</span></div>' + delC + '</div>';
+          return '<div id="comment-' + c.id + '" class="flex items-center justify-between gap-gutter-sm text-body-md bg-dark-surface-container-lowest/60 px-gutter-md py-gutter-xs rounded ' + strikeClass + '"><div>' + cBadge + ' <span class="text-dark-on-surface-variant">' + c.text + '</span></div>' + delC + '</div>';
         }).join('');
 
         const editorId = 'comment-editor-' + tIdx;
         const counterId = 'comment-count-' + tIdx;
 
         card.innerHTML =
-          '<div class="flex items-center justify-between gap-gutter-sm">' + authorBadge + adminControls + '</div>' +
+          '<div class="flex items-center justify-between gap-gutter-sm">' +
+            (t.pinned ? '<span class="inline-flex items-center gap-gutter-xs font-mono text-label-sm text-dark-tertiary"><span class="material-symbols-outlined text-[16px]">push_pin</span>Đã ghim</span>' : '<span></span>') +
+            (isViewerAdmin ? '<button type="button" onclick="togglePinTopic(' + t.id + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">' + (t.pinned ? 'Bỏ ghim' : 'Ghim') + '</button>' : '') +
+            authorBadge + adminControls + ownerDeleteBtn + '</div>' +
           '<h3 class="font-title text-title-lg text-dark-on-surface ' + strikeClass + '">' + t.title + '</h3>' +
           '<div class="font-body text-body-md text-dark-on-surface-variant text-pretty ' + strikeClass + '">' + t.body + '</div>' +
           imgHtml +
@@ -1472,90 +1840,234 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         list.appendChild(card);
       });
     }
-
-    function toggleHideTopic(idx) {
-      if (!(currentUser && currentUser.isAdmin)) return;
-      forumTopics[idx].hidden = !forumTopics[idx].hidden;
+        async function toggleHideTopic(idx) {
+      const topic = forumTopics[idx];
+      if (!topic || !(currentUser && currentUser.isAdmin)) return;
+      const fd = new FormData();
+      fd.append('action', 'toggle_hide');
+      fd.append('topic_id', String(topic.id));
+      fd.append('csrf_token', await getCsrfToken());
+      const data = await apiCall('forum.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Ẩn chủ đề thất bại.');
+        return;
+      }
       renderForum();
     }
 
-    function deleteTopic(idx) {
-      if (!(currentUser && currentUser.isAdmin)) return;
-      forumTopics[idx].deleted = !forumTopics[idx].deleted;
+    async function deleteTopic(idx) {
+      const topic = forumTopics[idx];
+      if (!topic || !confirm('Xóa chủ đề này và toàn bộ bình luận của nó?')) return;
+      const fd = new FormData();
+      fd.append('action', 'delete_topic');
+      fd.append('topic_id', String(topic.id));
+      fd.append('csrf_token', await getCsrfToken());
+      const data = await apiCall('forum.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Xóa chủ đề thất bại.');
+        return;
+      }
       renderForum();
     }
 
     function permanentDeleteTopic(idx) {
-      if (!(currentUser && currentUser.isAdmin)) return;
-      forumTopics.splice(idx, 1);
-      renderForum();
+      deleteTopic(idx);
     }
-
-    function addComment(e, tIdx) {
+        async function addComment(e, tIdx) {
       e.preventDefault();
       if (!currentUser) {
         navigateTo('auth');
         return;
       }
-      if (currentUser.mutedUntil && Date.now() < currentUser.mutedUntil) {
-        alert('Tài khoản đang bị tắt chat tạm thời.');
-        return;
-      }
+      const topic = forumTopics[tIdx];
       const editor = document.getElementById('comment-editor-' + tIdx);
+      if (!topic || !editor) return;
       const plain = (editor.innerText || '').trim();
       if (!plain) return;
       if (plain.length > 25000) {
         alert('Bình luận tối đa 25.000 ký tự.');
         return;
       }
-      forumTopics[tIdx].comments.push({
-        authorId: currentUser.id,
-        isAdmin: currentUser.isAdmin,
-        text: editor.innerHTML
+
+      const fd = new FormData();
+      fd.append('action', 'add_comment');
+      fd.append('topic_id', String(topic.id));
+      fd.append('body', editor.innerHTML);
+      fd.append('csrf_token', await getCsrfToken());
+
+      const data = await apiCall('forum.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Gửi bình luận thất bại.');
+        return;
+      }
+      renderForum();
+    }
+    async function deleteComment(tIdx, cIdx) {
+      const comment = forumTopics[tIdx].comments[cIdx];
+      if (!comment || !confirm('Xóa bình luận này?')) return;
+      const fd = new FormData();
+      fd.append('action', 'delete_comment');
+      fd.append('comment_id', String(comment.id));
+      fd.append('csrf_token', await getCsrfToken());
+      const data = await apiCall('forum.php', { method: 'POST', body: fd });
+      if (!data.ok) {
+        alert(data.msg || 'Xóa bình luận thất bại.');
+        return;
+      }
+      renderForum();
+    }
+
+        function escAdminText(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+        function showDangerConfirm(title, message, confirmText, onConfirm) {
+      const old = document.getElementById('danger-confirm-modal');
+      if (old) old.remove();
+      const modal = document.createElement('div');
+      modal.id = 'danger-confirm-modal';
+      modal.className = 'fixed inset-0 z-[80] bg-black/70 flex items-center justify-center p-gutter-lg';
+      modal.innerHTML =
+        '<div class="w-full max-w-md rounded-md bg-dark-surface-container-low border border-dark-error p-gutter-lg flex flex-col gap-gutter-md">' +
+          '<h3 class="font-title text-title-lg text-dark-error">' + escAdminText(title) + '</h3>' +
+          '<p class="font-body text-body-md text-dark-error">' + escAdminText(message) + '</p>' +
+          '<div class="flex justify-end gap-gutter-sm">' +
+            '<button type="button" id="danger-cancel-btn" class="px-gutter-md py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">Hủy</button>' +
+            '<button type="button" id="danger-ok-btn" class="px-gutter-md py-gutter-xs rounded bg-dark-error text-dark-on-error font-label text-label-sm">' + escAdminText(confirmText) + '</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+      document.getElementById('danger-cancel-btn').addEventListener('click', () => modal.remove());
+      document.getElementById('danger-ok-btn').addEventListener('click', async () => {
+        modal.remove();
+        await onConfirm();
       });
-      renderForum();
     }
 
-    function deleteComment(tIdx, cIdx) {
-      if (!(currentUser && currentUser.isAdmin)) return;
-      forumTopics[tIdx].comments.splice(cIdx, 1);
-      renderForum();
+    async function adminCall(action, userCode) {
+      const fd = new FormData();
+      fd.append('action', action);
+      fd.append('user_code', userCode);
+      fd.append('csrf_token', await getCsrfToken());
+      return apiCall('admin.php', { method: 'POST', body: fd });
     }
 
-    function renderAdminUsers() {
+    function makeAdminBtn(label, cls, onClick) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'px-gutter-sm py-gutter-xs rounded font-label text-label-sm ' + cls;
+      b.textContent = label;
+      b.addEventListener('click', onClick);
+      return b;
+    }
+
+    function confirmBan(u) {
+      showDangerConfirm(
+        'Ban tài khoản',
+        'Tài khoản ' + u.display_name + ' (' + u.seq_code + ') sẽ không đăng nhập được và mặt hàng sẽ bị ẩn. Tin nhắn và bình luận vẫn còn nhưng tên sẽ bị gạch ngang.',
+        'Ban',
+        async () => {
+          const d = await adminCall('ban', u.seq_code);
+          if (!d.ok) alert(d.msg || 'Không ban được.');
+          renderAdminUsers();
+        }
+      );
+    }
+
+    function confirmUnban(u) {
+      showDangerConfirm(
+        'Unban tài khoản',
+        'Mở khóa tài khoản ' + u.display_name + ' (' + u.seq_code + ')?',
+        'Unban',
+        async () => {
+          const d = await adminCall('unban', u.seq_code);
+          if (!d.ok) alert(d.msg || 'Không unban được.');
+          renderAdminUsers();
+        }
+      );
+    }
+
+    function confirmDelete(u) {
+      showDangerConfirm(
+        'XÓA VĨNH VIỄN',
+        'Xóa tài khoản ' + u.display_name + ' (' + u.seq_code + ') cùng toàn bộ thông tin, tin nhắn, bình luận, chủ đề và mặt hàng của tài khoản này. Hành động này KHÔNG thể hoàn tác.',
+        'Xóa vĩnh viễn',
+        async () => {
+          const d = await adminCall('delete', u.seq_code);
+          if (!d.ok) alert(d.msg || 'Không xóa được.');
+          renderAdminUsers();
+        }
+      );
+    }
+
+    async function renderAdminUsers() {
       const list = document.getElementById('admin-users-list');
       list.innerHTML = '';
 
-      if (adminAccounts.length === 0 || !(currentUser && currentUser.isAdmin)) {
-        const adminNote = document.createElement('div');
-        adminNote.className = 'rounded-md bg-dark-surface-container/60 border border-dark-outline-variant/40 p-gutter-md text-center font-body text-body-md text-dark-outline';
-        adminNote.textContent = 'Chỉ quản trị viên đã đăng nhập mới xem được danh sách này.';
-        list.appendChild(adminNote);
+      if (!(currentUser && currentUser.isAdmin)) {
+        navigateTo('home');
         return;
       }
 
-      if (users.length === 0) {
+      const showNote = (text) => {
         const note = document.createElement('div');
         note.className = 'rounded-md bg-dark-surface-container/60 border border-dark-outline-variant/40 p-gutter-md text-center font-body text-body-md text-dark-outline';
-        note.textContent = 'Chưa có tài khoản sinh viên nào hoạt động.';
+        note.textContent = text;
         list.appendChild(note);
+      };
+
+      showNote('Đang tải danh sách...');
+      const data = await apiCall('admin.php?action=list');
+      list.innerHTML = '';
+
+      if (!data.ok) {
+        showNote(data.msg || 'Không tải được danh sách.');
+        return;
+      }
+      if (!data.users || data.users.length === 0) {
+        showNote('Chưa có tài khoản nào.');
         return;
       }
 
-      users.forEach((u, idx) => {
+      data.users.forEach((u) => {
+        const isAdminRole = u.role === 'admin';
+        const roleText = isAdminRole ? 'Quản trị viên' : 'Tài khoản sinh viên';
+        const dotClass = u.online ? 'bg-green-400' : 'bg-dark-outline';
+        const statusText = u.online ? 'Online' : 'Offline';
+        const nameClass = u.is_banned ? 'line-through text-dark-outline' : 'text-dark-primary';
+        const bannedTag = u.is_banned ? '<span class="font-mono text-label-sm text-dark-error">Đã bị ban</span>' : '';
+
         const row = document.createElement('div');
         row.className = 'rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md';
-        row.innerHTML =
-          '<div><p class="font-mono text-mono-md text-dark-primary">' + u.name + '</p><p class="font-mono text-label-sm text-dark-outline">Tài khoản sinh viên</p></div>' +
-          '<div class="flex flex-wrap items-center gap-gutter-xs">' +
-            '<button type="button" onclick="muteTarget(\'user\', ' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">Tắt chat 5p</button>' +
-            '<button type="button" onclick="triggerScreenBlurFor(\'' + u.id + '\')" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-tertiary font-label text-label-sm">Làm mờ 15s</button>' +
-            '<button type="button" onclick="banTarget(\'user\', ' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-dark-error-container text-dark-on-error-container font-label text-label-sm">Ban</button>' +
-          '</div>';
+
+        const info = document.createElement('div');
+        info.innerHTML =
+          '<p class="font-mono text-mono-md ' + nameClass + '">' + escAdminText(u.display_name) +
+            ' <span class="text-dark-outline">(' + escAdminText(u.seq_code) + ')</span> ' + bannedTag + '</p>' +
+          '<p class="font-mono text-label-sm text-dark-outline">' + roleText + '</p>';
+
+        const right = document.createElement('div');
+        right.className = 'flex flex-wrap items-center gap-gutter-xs';
+
+        const status = document.createElement('div');
+        status.className = 'flex items-center gap-gutter-xs font-mono text-label-sm text-dark-on-surface-variant';
+        status.innerHTML = '<span class="inline-block w-2.5 h-2.5 rounded-full ' + dotClass + '"></span><span>' + statusText + '</span>';
+        right.appendChild(status);
+
+        if (!isAdminRole) {
+          if (u.is_banned) {
+            right.appendChild(makeAdminBtn('Unban', 'bg-dark-surface-container-high text-dark-primary', () => confirmUnban(u)));
+          } else {
+            right.appendChild(makeAdminBtn('Ban', 'bg-dark-error-container text-dark-on-error-container', () => confirmBan(u)));
+          }
+          right.appendChild(makeAdminBtn('Xóa', 'bg-dark-error text-dark-on-error', () => confirmDelete(u)));
+        }
+
+        row.appendChild(info);
+        row.appendChild(right);
         list.appendChild(row);
       });
     }
-
     function muteTarget(kind, idOrIdx) {
       if (!(currentUser && currentUser.isAdmin)) return;
       if (kind !== 'user' || !users[idOrIdx]) return;
@@ -1599,16 +2111,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // 1-on-1 Private Chat (Strictly between the two users; admin cannot view)
-    function openPrivateChat(peerId) {
-      if (!currentUser) {
-        navigateTo('auth');
-        return;
-      }
-      activeChatPeer = peerId;
-      document.getElementById('chat-peer-name').textContent = 'Chat riêng với ' + (isAdminId(peerId) ? '★ ' + getDisplayNameById(peerId) : getDisplayNameById(peerId));
-      document.getElementById('private-chat-drawer').classList.remove('hidden');
-      renderPrivateChat();
-    }
+   
 
     function closePrivateChat() {
       document.getElementById('private-chat-drawer').classList.add('hidden');
@@ -1618,27 +2121,173 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return [a, b].sort().join('__');
     }
 
-    function renderPrivateChat() {
-      const box = document.getElementById('chat-messages-box');
-      const key = getChatKey(currentUser.id, activeChatPeer);
-      const msgs = privateChats[key] || [];
-      box.innerHTML = msgs.length === 0
-        ? '<p class="text-dark-outline text-center my-auto">Tin nhắn riêng tư — chỉ hai bạn nhìn thấy.</p>'
-        : msgs.map((m) => '<div class="rounded px-gutter-sm py-gutter-xs ' + (m.from === currentUser.id ? 'bg-dark-primary/20 text-dark-primary self-end' : 'bg-dark-surface-container-high text-dark-on-surface self-start') + '">' + m.text + '</div>').join('');
-      box.scrollTop = box.scrollHeight;
+    
+
+    
+    let notifItems = [];
+    let pendingFocusCommentId = null;
+
+    function toggleNotifPanel() {
+      const panel = document.getElementById('notif-panel');
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      if (willOpen) loadNotifications();
     }
 
-    function sendPrivateMessage(e) {
-      e.preventDefault();
-      if (!currentUser || !activeChatPeer) return;
-      const input = document.getElementById('chat-msg-input');
-      const key = getChatKey(currentUser.id, activeChatPeer);
-      if (!privateChats[key]) privateChats[key] = [];
-      privateChats[key].push({ from: currentUser.id, text: input.value.trim() });
-      input.value = '';
-      renderPrivateChat();
+    function renderNotifBadge(unread) {
+      const badge = document.getElementById('notif-badge');
+      if (!badge) return;
+      badge.textContent = unread > 99 ? '99+' : String(unread);
+      badge.classList.toggle('hidden', unread === 0);
     }
-  </script>
 
+    async function loadNotifications() {
+      if (!currentUser) return;
+      await loadBannedCodes();
+      const data = await apiCall('forum.php?action=notif_list');
+      if (!data.ok) return;
+      notifItems = data.items;
+      renderNotifBadge(data.unread);
+      const list = document.getElementById('notif-list');
+      list.innerHTML = '';
+      if (notifItems.length === 0) {
+        list.innerHTML = '<p class="px-gutter-md py-gutter-sm font-body text-body-md text-dark-outline">Chưa có thông báo nào.</p>';
+        return;
+      }
+      notifItems.forEach((n, idx) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.onclick = () => openNotification(idx);
+        row.className = 'w-full text-left px-gutter-md py-gutter-sm rounded flex flex-col gap-1 hover:bg-dark-surface-container-high/80 ' + (Number(n.is_read) ? 'opacity-60' : '');
+        row.innerHTML =
+          '<span class="font-body text-body-md text-dark-on-surface">' + nameHtml(n.peer_code, n.peer_name) + ' ' + escAdminText(n.message) + '</span>' +
+          '<span class="font-mono text-label-sm text-dark-outline">' + escAdminText(n.created_at) + '</span>';
+        list.appendChild(row);
+      });
+    }
 
+    async function markNotifRead(id) {
+      const fd = new FormData();
+      fd.append('action', 'notif_read');
+      if (id) fd.append('id', String(id));
+      fd.append('csrf_token', await getCsrfToken());
+      await apiCall('forum.php', { method: 'POST', body: fd });
+    }
+
+    async function markAllNotifRead() {
+      await markNotifRead(0);
+      loadNotifications();
+    }
+
+    async function openNotification(idx) {
+      const n = notifItems[idx];
+      if (!n) return;
+      await markNotifRead(n.id);
+      document.getElementById('notif-panel').classList.add('hidden');
+      if (n.type === 'comment') {
+        pendingFocusCommentId = n.comment_id;
+        navigateTo('forum');
+      } else if (n.type === 'message') {
+        openPrivateChat(n.peer_code);
+      }
+    }
+
+    function focusComment(commentId) {
+      const el = document.getElementById('comment-' + commentId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('ring-2', 'ring-dark-primary');
+      setTimeout(() => el.classList.remove('ring-2', 'ring-dark-primary'), 2500);
+    }
+
+    setInterval(() => {
+      if (currentUser) loadNotifications();
+    }, 30000);
+          let bannedCodes = new Set();
+
+    async function loadBannedCodes() {
+      const d = await apiCall('admin.php?action=banned_codes');
+      if (d.ok) bannedCodes = new Set(d.codes);
+    }
+
+    function nameHtml(code, name) {
+      const cls = bannedCodes.has(code) ? 'line-through text-dark-outline' : '';
+      return '<span class="' + cls + '">' + escAdminText(name) + '</span>';
+    }
+async function restoreSession() {
+  try {
+    const r = await fetch('auth.php?action=whoami', { credentials: 'same-origin' });
+    const res = await r.json();
+    if (res.logged_in) {
+      currentUser = {
+        id: res.seq_code,
+        name: res.display_name || res.seq_code,
+        isAdmin: res.role === 'admin',
+        isSupremeAdmin: false
+      };
+      syncAuthUI();
+    }
+  } catch (e) {}
+}
+restoreSession();
+      function aiAppend(who, text) {
+  const log = document.getElementById('ai-chat-log');
+  const p = document.createElement('p');
+  p.textContent = who + ': ' + text;
+  log.appendChild(p);
+  log.scrollTop = log.scrollHeight;
+}
+async function sendAiMessage() {
+  const input = document.getElementById('ai-chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  aiAppend('Bạn', msg);
+  input.value = '';
+  try {
+    const csrfRes = await fetch('auth.php?action=csrf', { credentials: 'same-origin' });
+    const csrfData = await csrfRes.json();
+    const r = await fetch('bot.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, csrf_token: csrfData.csrf_token })
+    });
+    const d = await r.json();
+    aiAppend('AI', d.ok ? d.reply : d.msg);
+  } catch (e) {
+    aiAppend('AI', 'Không kết nối được chatbot.');
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+document.getElementById('ai-chat-toggle').addEventListener('click', () => {
+document.getElementById('ai-chat-wrap').classList.remove('hidden');
+document.getElementById('ai-chat-toggle').classList.add('hidden');
+});
+document.getElementById('ai-chat-close').addEventListener('click', () => {
+document.getElementById('ai-chat-wrap').classList.add('hidden');
+document.getElementById('ai-chat-toggle').classList.remove('hidden');
+});
+document.getElementById('ai-chat-send').addEventListener('click', sendAiMessage);
+document.getElementById('ai-chat-input').addEventListener('keydown', e => {
+if (e.key === 'Enter') sendAiMessage();
+});
+});
+          setInterval(() => {
+      if (currentUser) {
+        fetch('auth.php?action=heartbeat', { credentials: 'same-origin' }).catch(() => {});
+      }
+    }, 60000);
+      </script>
+<button id="ai-chat-toggle" type="button" aria-label="Trợ lý AI" class="fixed bottom-4 right-4 z-[60] w-14 h-14 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center shadow-lg"><span class="material-symbols-outlined">smart_toy</span></button>
+<div id="ai-chat-wrap" class="hidden fixed bottom-4 right-4 z-[60] w-80 max-w-[90vw] rounded bg-dark-surface-container-lowest border border-dark-outline-variant p-4 flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-label text-label-md text-dark-on-surface">Trợ lý AI</span>
+<button id="ai-chat-close" type="button" class="text-dark-on-surface-variant">Đóng</button>
+</div>
+<div id="ai-chat-log" class="h-48 overflow-y-auto text-body-md text-dark-on-surface-variant whitespace-pre-wrap"></div>
+<div class="flex gap-2">
+<input id="ai-chat-input" type="text" maxlength="1000" placeholder="Hỏi gì đó..." class="flex-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-2 py-1 text-dark-on-surface">
+<button id="ai-chat-send" type="button" class="px-3 py-1 rounded bg-dark-primary text-dark-on-primary">Gửi</button>
+</div>
+</div>
 </body></html>
