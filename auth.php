@@ -100,7 +100,36 @@ function generate_unique_seq_code(PDO $pdo): string
 
     throw new RuntimeException('Không thể tạo mã sinh viên mới.');
 }
-
+function send_reset_email(string $to, string $name, string $code): bool
+{
+    if (!defined('BREVO_API_KEY') || BREVO_API_KEY === '' || !defined('MAIL_FROM')) {
+        return false;
+    }
+    $payload = [
+        'sender' => ['name' => MAIL_FROM_NAME, 'email' => MAIL_FROM],
+        'to' => [['email' => $to, 'name' => $name]],
+        'subject' => 'Mã đặt lại mật khẩu Nocturne Student Market',
+        'htmlContent' => '<p>Xin chào ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . ',</p>'
+            . '<p>Mã đặt lại mật khẩu của bạn là: <b>' . $code . '</b></p>'
+            . '<p>Mã có hiệu lực trong 10 phút. Nếu không phải bạn yêu cầu, hãy bỏ qua email này.</p>',
+    ];
+    $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_HTTPHEADER => [
+            'accept: application/json',
+            'content-type: application/json',
+            'api-key: ' . BREVO_API_KEY,
+        ],
+        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
+        CURLOPT_TIMEOUT => 20,
+    ]);
+    $resp = curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    return $resp !== false && $status >= 200 && $status < 300;
+}
 try {
     $data = get_request_data();
     $action = trim((string) ($_GET['action'] ?? $data['action'] ?? ''));
@@ -175,7 +204,7 @@ try {
             $role = 'student';
 
             $insertStmt = $pdo->prepare(
-                'INSERT INTO users (seq_code, email, display_name, password_hash, role)
+                 'INSERT INTO users (seq_code, email, display_name, password_hash, role)
                  VALUES (:seq_code, :email, :display_name, :password_hash, :role)'
             );
             $insertStmt->execute([
@@ -227,7 +256,7 @@ try {
             $pdo = get_pdo();
             // Dùng 2 placeholder riêng biệt vì db.php bật PDO::ATTR_EMULATE_PREPARES => false
             $stmt = $pdo->prepare(
-                'SELECT id, seq_code, email, display_name, password_hash, role
+                'SELECT id, seq_code, email, display_name, password_hash, role, is_banned
                  FROM users
                  WHERE email = :email OR seq_code = :seq_code
                  LIMIT 1'
@@ -241,7 +270,9 @@ try {
             if ($user === false || !password_verify($password, (string) $user['password_hash'])) {
                 json_response(false, 'Thông tin đăng nhập hoặc mật khẩu không chính xác.');
             }
-
+            if ((int) ($user['is_banned'] ?? 0) === 1) {
+                json_response(false, 'Tài khoản này đã bị khóa.');
+            }
             // Tạo lại session ID để chống tấn công session fixation
             session_regenerate_id(true);
 
@@ -268,7 +299,9 @@ try {
             if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !verify_csrf_token($data)) {
                 json_response(false, 'Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF).');
             }
-
+if (is_array($_SESSION['user'] ?? null)) {
+    get_pdo()->prepare('UPDATE users SET last_seen = NULL WHERE id = ?')->execute([$_SESSION['user']['id']]);
+}
             $_SESSION = [];
 
             if (ini_get('session.use_cookies')) {
@@ -289,6 +322,45 @@ try {
             json_response(true, 'Đăng xuất thành công.');
 
         // Kiểm tra trạng thái đăng nhập và quyền hiện tại của người dùng
+                    case 'change_password':
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+                json_response(false, 'Phương thức không hợp lệ. Vui lòng dùng POST.');
+            }
+            if (!verify_csrf_token($data)) {
+                json_response(false, 'Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF).');
+            }
+            $sessionUser = $_SESSION['user'] ?? null;
+            if (!is_array($sessionUser) || empty($sessionUser['id'])) {
+                json_response(false, 'Bạn cần đăng nhập để đổi mật khẩu.');
+            }
+            $oldPassword = (string) ($data['old_password'] ?? '');
+            $newPassword = (string) ($data['new_password'] ?? '');
+            $confirmPassword = (string) ($data['confirm_password'] ?? '');
+            if ($oldPassword === '' || $newPassword === '' || $confirmPassword === '') {
+                json_response(false, 'Vui lòng nhập đầy đủ mật khẩu cũ và mật khẩu mới.');
+            }
+            if (strlen($newPassword) < 6) {
+                json_response(false, 'Mật khẩu mới phải có ít nhất 6 ký tự.');
+            }
+            if ($newPassword !== $confirmPassword) {
+                json_response(false, 'Mật khẩu nhập lại không khớp.');
+            }
+            $pdo = get_pdo();
+            $stmt = $pdo->prepare('SELECT password_hash FROM users WHERE id = :id LIMIT 1');
+            $stmt->execute([':id' => (int) $sessionUser['id']]);
+            $row = $stmt->fetch();
+            if ($row === false || !password_verify($oldPassword, (string) $row['password_hash'])) {
+                json_response(false, 'Mật khẩu cũ không chính xác.');
+            }
+            if (password_verify($newPassword, (string) $row['password_hash'])) {
+                json_response(false, 'Mật khẩu mới phải khác mật khẩu cũ.');
+            }
+            $upd = $pdo->prepare('UPDATE users SET password_hash = :h WHERE id = :id');
+            $upd->execute([
+                ':h' => password_hash($newPassword, PASSWORD_DEFAULT),
+                ':id' => (int) $sessionUser['id'],
+            ]);
+            json_response(true, 'Đổi mật khẩu thành công.');
         case 'whoami':
             $csrfToken = get_csrf_token();
             $sessionUser = $_SESSION['user'] ?? null;
@@ -306,7 +378,7 @@ try {
 
             $pdo = get_pdo();
             $stmt = $pdo->prepare(
-                'SELECT id, seq_code, email, display_name, role
+                'SELECT id, seq_code, email, display_name, role, is_banned
                  FROM users
                  WHERE id = :id
                  LIMIT 1'
@@ -325,7 +397,18 @@ try {
                     'csrf_token' => $csrfToken,
                 ]);
             }
-
+                        if ((int) ($dbUser['is_banned'] ?? 0) === 1) {
+                unset($_SESSION['user']);
+                json_response(true, 'Tài khoản đã bị khóa.', [
+                    'logged_in' => false,
+                    'seq_code' => null,
+                    'role' => null,
+                    'is_admin' => false,
+                    'user' => null,
+                    'csrf_token' => $csrfToken,
+                ]);
+            }
+get_pdo()->prepare('UPDATE users SET last_seen = NOW() WHERE id = :id')->execute([':id' => (int) $dbUser['id']]);
             $currentUser = [
                 'id' => (int) $dbUser['id'],
                 'seq_code' => (string) $dbUser['seq_code'],
@@ -344,8 +427,98 @@ try {
                 'user' => $currentUser,
                 'csrf_token' => $csrfToken,
             ]);
+        case 'forgot_request':
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+                json_response(false, 'Phương thức không hợp lệ. Vui lòng dùng POST.');
+            }
+            if (!verify_csrf_token($data)) {
+                json_response(false, 'Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF).');
+            }
+            $email = trim((string) ($data['email'] ?? ''));
+            if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                json_response(false, 'Email không hợp lệ.');
+            }
+            $pdo = get_pdo();
+            $stmt = $pdo->prepare('SELECT id, email, display_name, is_banned FROM users WHERE email = :email LIMIT 1');
+            $stmt->execute([':email' => $email]);
+            $u = $stmt->fetch();
+            if ($u !== false && (int) $u['is_banned'] !== 1) {
+                $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+                $uid = (int) $u['id'];
+                $pdo->prepare('DELETE FROM password_resets WHERE user_id = :uid')->execute([':uid' => $uid]);
+                $pdo->prepare('INSERT INTO password_resets (user_id, code_hash, expires_at) VALUES (:uid, :h, DATE_ADD(NOW(), INTERVAL 10 MINUTE))')
+                    ->execute([':uid' => $uid, ':h' => password_hash($code, PASSWORD_DEFAULT)]);
+                send_reset_email((string) $u['email'], (string) $u['display_name'], $code);
+            }
+            json_response(true, 'Nếu email tồn tại trong hệ thống, mã xác nhận đã được gửi.');
 
+        case 'forgot_reset':
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+                json_response(false, 'Phương thức không hợp lệ. Vui lòng dùng POST.');
+            }
+            if (!verify_csrf_token($data)) {
+                json_response(false, 'Phiên làm việc không hợp lệ hoặc đã hết hạn (CSRF).');
+            }
+            $email = trim((string) ($data['email'] ?? ''));
+            $code = trim((string) ($data['code'] ?? ''));
+            $newPassword = (string) ($data['new_password'] ?? '');
+            $confirmPassword = (string) ($data['confirm_password'] ?? '');
+            if (!preg_match('/^\d{6}$/', $code)) {
+                json_response(false, 'Mã xác nhận phải gồm 6 chữ số.');
+            }
+            if (strlen($newPassword) < 6) {
+                json_response(false, 'Mật khẩu mới phải có ít nhất 6 ký tự.');
+            }
+            if ($newPassword !== $confirmPassword) {
+                json_response(false, 'Mật khẩu nhập lại không khớp.');
+            }
+            $pdo = get_pdo();
+            $stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+            $stmt->execute([':email' => $email]);
+            $u = $stmt->fetch();
+            if ($u === false) {
+                json_response(false, 'Mã xác nhận không đúng hoặc đã hết hạn.');
+            }
+            $uid = (int) $u['id'];
+            $rs = $pdo->prepare('SELECT id, code_hash, attempts FROM password_resets WHERE user_id = :uid AND expires_at > NOW() ORDER BY id DESC LIMIT 1');
+            $rs->execute([':uid' => $uid]);
+            $row = $rs->fetch();
+            if ($row === false || (int) $row['attempts'] >= 5) {
+                json_response(false, 'Mã xác nhận không đúng hoặc đã hết hạn.');
+            }
+            if (!password_verify($code, (string) $row['code_hash'])) {
+                $pdo->prepare('UPDATE password_resets SET attempts = attempts + 1 WHERE id = :id')->execute([':id' => (int) $row['id']]);
+                json_response(false, 'Mã xác nhận không đúng hoặc đã hết hạn.');
+            }
+            $pdo->prepare('UPDATE users SET password_hash = :h WHERE id = :id')
+                ->execute([':h' => password_hash($newPassword, PASSWORD_DEFAULT), ':id' => $uid]);
+            $pdo->prepare('DELETE FROM password_resets WHERE user_id = :uid')->execute([':uid' => $uid]);
+            json_response(true, 'Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại.');
         default:
+            if ($action === 'list_users') {
+    $me = $_SESSION['user'] ?? null;
+    if (!is_array($me) || ($me['role'] ?? '') !== 'admin') {
+        json_response(false, 'Chỉ quản trị viên mới xem được danh sách này.');
+    }
+    $rows = get_pdo()->query(
+        'SELECT seq_code, display_name, role, last_seen,
+                (last_seen IS NOT NULL AND TIMESTAMPDIFF(SECOND, last_seen, NOW()) <= 120) AS online
+         FROM users
+         ORDER BY role DESC, seq_code ASC'
+    )->fetchAll();
+    foreach ($rows as &$row) {
+        $row['online'] = (bool) $row['online'];
+    }
+    unset($row);
+    json_response(true, 'Danh sách người dùng.', ['users' => $rows]);
+}
+            if ($action === 'heartbeat') {
+    $me = $_SESSION['user'] ?? null;
+    if (is_array($me)) {
+        get_pdo()->prepare('UPDATE users SET last_seen = NOW() WHERE id = ?')->execute([$me['id']]);
+    }
+    json_response(true, 'ok');
+}
             json_response(false, 'Hành động không hợp lệ.');
     }
 } catch (Throwable $e) {
