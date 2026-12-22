@@ -1,5 +1,4 @@
-<?php
-// shop.php - Nguyễn Trần Gia Bảo (feature/shop)
+<?php // shop.php - Nguyễn Trần Gia Bảo (feature/shop)
 declare(strict_types=1);
 
 ini_set('display_errors', '0');
@@ -86,15 +85,15 @@ function get_request_data(): array
 }
 
 /**
- * Kiểm tra CSRF token nếu client có gửi kèm (tương thích với auth.php).
+ * Kiểm tra CSRF token bắt buộc cho mọi thao tác POST.
  */
-function verify_csrf_if_present(array $data): void
+function verify_csrf_required(array $data): void
 {
-    $sessionToken = (string)($_SESSION['csrf_token'] ?? $_SESSION['csrf'] ?? '');
+    $sessionToken = (string)($_SESSION['csrf_token'] ?? '');
     $incomingToken = (string)($data['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
 
-    if ($incomingToken !== '' && $sessionToken !== '' && !hash_equals($sessionToken, $incomingToken)) {
-        json_response(false, 'Phiên làm việc không hợp lệ (CSRF token sai). Vui lòng tải lại trang.', [], 403);
+    if ($sessionToken === '' || $incomingToken === '' || !hash_equals($sessionToken, $incomingToken)) {
+        json_response(false, 'Phiên làm việc không hợp lệ hoặc thiếu CSRF token. Vui lòng tải lại trang.', [], 403);
     }
 }
 
@@ -152,13 +151,14 @@ try {
     $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 
     switch ($action) {
-        // 1. Lấy danh sách toàn bộ sản phẩm đang bán trên Shop
+        // 1. Lấy danh sách toàn bộ sản phẩm đang bán trên Shop (không trả image_data)
         case 'list':
             $stmt = $pdo->prepare(
-                'SELECT p.id, p.seller_code, p.name, p.price, p.image_data, p.created_at,
+                'SELECT p.id, p.seller_code, p.name, p.price, p.created_at,
                         u.display_name AS seller_name, u.role AS seller_role
                  FROM products p
                  LEFT JOIN users u ON u.seq_code = p.seller_code
+                 WHERE COALESCE(u.is_banned, 0) = 0
                  ORDER BY p.created_at DESC, p.id DESC'
             );
             $stmt->execute();
@@ -166,6 +166,30 @@ try {
 
             json_response(true, 'Tải danh sách sản phẩm thành công.', [
                 'products' => $products,
+            ]);
+            break;
+
+        // 1b. Lấy image_data của một sản phẩm theo product_id
+        case 'product_image':
+            if ($method !== 'GET') {
+                json_response(false, 'Phương thức không hợp lệ, vui lòng dùng GET.', [], 405);
+            }
+
+            $productId = (int)($_GET['product_id'] ?? 0);
+            if ($productId <= 0) {
+                json_response(false, 'Mã sản phẩm không hợp lệ.', [], 400);
+            }
+
+            $stmt = $pdo->prepare('SELECT image_data FROM products WHERE id = :id LIMIT 1');
+            $stmt->execute([':id' => $productId]);
+            $product = $stmt->fetch();
+
+            if (!$product) {
+                json_response(false, 'Không tìm thấy sản phẩm.', [], 404);
+            }
+
+            json_response(true, 'Tải ảnh sản phẩm thành công.', [
+                'image_data' => $product['image_data'],
             ]);
             break;
 
@@ -193,7 +217,7 @@ try {
             }
             $user = require_login();
             $data = get_request_data();
-            verify_csrf_if_present($data);
+            verify_csrf_required($data);
 
             $name = trim((string)($data['name'] ?? ''));
             $priceRaw = $data['price'] ?? null;
@@ -232,7 +256,7 @@ try {
             }
             $user = require_login();
             $data = get_request_data();
-            verify_csrf_if_present($data);
+            verify_csrf_required($data);
 
             $productId = (int)($data['product_id'] ?? $data['id'] ?? 0);
             if ($productId <= 0) {
@@ -299,7 +323,7 @@ try {
             }
             $user = require_login();
             $data = get_request_data();
-            verify_csrf_if_present($data);
+            verify_csrf_required($data);
 
             $productId = (int)($data['product_id'] ?? 0);
             if ($productId <= 0) {
@@ -333,7 +357,7 @@ try {
             }
             $user = require_login();
             $data = get_request_data();
-            verify_csrf_if_present($data);
+            verify_csrf_required($data);
 
             $cartItemId = (int)($data['cart_item_id'] ?? $data['id'] ?? 0);
             if ($cartItemId <= 0) {
@@ -363,14 +387,52 @@ try {
             }
             $user = require_login();
             $data = get_request_data();
-            verify_csrf_if_present($data);
+            verify_csrf_required($data);
 
             $stmt = $pdo->prepare('DELETE FROM cart_items WHERE user_code = :user_code');
             $stmt->execute([':user_code' => $user['seq_code']]);
 
             json_response(true, 'Đã dọn sạch giỏ hàng.');
             break;
+                case 'checkout':
+            if ($method !== 'POST') {
+                json_response(false, 'Phương thức không hợp lệ, vui lòng dùng POST.', [], 405);
+            }
+            $user = require_login();
+            $data = get_request_data();
+            verify_csrf_required($data);
 
+            $cartItemIds = array_values(array_filter(
+                array_map('intval', (array)($data['cart_item_ids'] ?? [])),
+                static fn($v) => $v > 0
+            ));
+            if (count($cartItemIds) === 0) {
+                json_response(false, 'Vui lòng chọn ít nhất một mặt hàng để thanh toán.', [], 400);
+            }
+
+            $pdo->beginTransaction();
+            $ph = implode(',', array_fill(0, count($cartItemIds), '?'));
+            $stmt = $pdo->prepare("SELECT DISTINCT product_id FROM cart_items WHERE user_code = ? AND id IN ($ph)");
+            $stmt->execute(array_merge([$user['seq_code']], $cartItemIds));
+            $productIds = array_map('intval', array_column($stmt->fetchAll(), 'product_id'));
+
+            if (count($productIds) === 0) {
+                $pdo->rollBack();
+                json_response(false, 'Không tìm thấy mặt hàng hợp lệ trong giỏ của bạn.', [], 400);
+            }
+
+            $ph2 = implode(',', array_fill(0, count($productIds), '?'));
+            $delCart = $pdo->prepare("DELETE FROM cart_items WHERE product_id IN ($ph2)");
+            $delCart->execute($productIds);
+
+            $delProd = $pdo->prepare("DELETE FROM products WHERE id IN ($ph2)");
+            $delProd->execute($productIds);
+
+            $pdo->commit();
+            json_response(true, 'Thanh toán thành công. Các mặt hàng đã được bán.', [
+                'sold_count' => count($productIds),
+            ]);
+            break;
         default:
             json_response(false, 'Hành động (action) không được hỗ trợ.', [], 400);
     }
@@ -378,5 +440,5 @@ try {
     if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    json_response(false, 'Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.', [], 500);
+        json_response(false, 'Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.', [], 500);
 }
