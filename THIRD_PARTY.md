@@ -28,4 +28,3 @@ Dự án Nocturne Student Market sử dụng các thành phần sau. Mọi thàn
 ## Hình ảnh
 
 - Ảnh đăng sản phẩm và ảnh bài viết do người dùng tải lên.
-- Ảnh trên trang chủ và trang giới thiệu: [ghi nguồn cụ thể, ví dụ "ảnh do nhóm tự chụp" hoặc tên trang và giấy phép].
