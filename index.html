@@ -451,21 +451,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </p>
         </div>
 
-        <!-- Empty State Card -->
-        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-xl rounded-md bg-dark-surface-container-lowest/90 border border-accent-glow-violet/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_0_40px_rgba(192,132,252,0.12)]">
-          <span class="material-symbols-outlined text-[36px] text-accent-glow-violet glow-violet">inventory_2</span>
+           <article class="w-full max-w-xl rounded-md bg-dark-surface-container-lowest/90 border border-accent-glow-violet/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_0_40px_rgba(192,132,252,0.12)]">
+          <span class="material-symbols-outlined text-[36px] text-accent-glow-violet glow-violet">storefront</span>
           <h2 class="font-headline text-headline-md text-dark-tertiary glow-gold" data-design-text-token="headline-md">
-            Trang chủ hiện đang trống
+            Chợ sinh viên Nocturne
           </h2>
           <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-            Chưa có ai đăng bán mặt hàng nào trên đây cả. Bạn có thể mở nút Home ở góc trên bên trái để dạo quanh Shop, Diễn đàn hoặc Đăng nhập để bắt đầu đăng bán.
+            Mua bán đồ dùng học tập, sách vở và đồ cá nhân giữa các bạn sinh viên. Đăng nhập để đăng bán sản phẩm, thêm vào giỏ hàng hoặc tham gia diễn đàn.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
-            <button type="button" onclick="navigateTo(&#39;shop&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-surface-container-high/80 border border-success/50 text-success font-label text-label-lg glow-emerald transition-all duration-hover-glow hover:border-success hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]">
+            <button type="button" onclick="navigateTo('shop')" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-surface-container-high/80 border border-success/50 text-success font-label text-label-lg glow-emerald transition-all duration-hover-glow hover:border-success hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
               <span data-design-text-token="label-lg">Khám phá Shop</span>
             </button>
-            <button id="home-auth-btn" type="button" onclick="navigateTo(&#39;auth&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_24px_rgba(0,245,255,0.55)]">
+            <button type="button" onclick="navigateTo('forum')" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-surface-container-high/80 border border-accent-glow-violet/50 text-dark-secondary font-label text-label-lg transition-all duration-hover-glow">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-lg">Diễn đàn</span>
+            </button>
+            <button id="home-auth-btn" type="button" onclick="navigateTo('auth')" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-hover-glow hover:shadow-[0_0_24px_rgba(0,245,255,0.55)]">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
               <span data-design-text-token="label-lg">Đăng nhập / Đăng ký</span>
             </button>
@@ -536,7 +539,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- VIEW 4: LIÊN HỆ (Exact required centered copy) -->
-            <section id="view-contact" class="page-view hidden flex flex-col items-center justify-center text-center py-section gap-gutter-xl">
+            <section id="view-contact" class="page-view hidden grid grid-cols-1 md:grid-cols-3 justify-items-center items-start text-center py-section gap-gutter-xl">
         <article class="w-full max-w-md rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col items-center gap-gutter-md shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
           <span class="material-symbols-outlined text-[28px] text-dark-primary">school</span>
           <div class="flex flex-col items-center gap-gutter-sm text-center">
@@ -582,6 +585,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-lg text-dark-on-surface-variant glow-text" data-design-text-token="body-lg">ngành công nghệ thông tin</p>
           </div>
         </article>
+             <form id="contact-form" onsubmit="handleContactSubmit(event)" class="md:col-span-3 w-full max-w-md justify-self-center rounded-md bg-dark-surface-container/75 border border-dark-outline-variant/40 p-gutter-xl flex flex-col gap-gutter-md text-left shadow-[0_16px_48px_rgba(0,0,0,0.5)]">
+          <h2 class="font-display text-display-lg text-dark-on-surface glow-text" data-design-text-token="display-lg">Gửi liên hệ</h2>
+          <label class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+            Họ tên
+            <input id="contact-name" type="text" required maxlength="100" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant/40 px-gutter-md py-gutter-sm text-dark-on-surface focus:border-dark-primary outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+            Email
+            <input id="contact-email" type="email" required maxlength="150" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant/40 px-gutter-md py-gutter-sm text-dark-on-surface focus:border-dark-primary outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+            Nội dung
+            <textarea id="contact-message" required maxlength="2000" rows="5" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant/40 px-gutter-md py-gutter-sm text-dark-on-surface focus:border-dark-primary outline-none"></textarea>
+          </label>
+          <p id="contact-msg" class="font-body text-body-md text-dark-on-surface-variant"></p>
+          <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors hover:opacity-90">Gửi</button>
+        </form>
+          <div class="md:col-span-3 w-full max-w-md justify-self-center flex flex-col sm:flex-row gap-gutter-md">
+          <a href="https://zalo.me/84785519898" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-gutter-sm rounded border border-dark-primary text-dark-primary font-label text-label-lg transition-colors hover:bg-dark-primary hover:text-dark-on-primary">Chat qua Zalo</a>
+          <a href="https://www.facebook.com/kien.quoc.166859" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-gutter-sm rounded border border-dark-primary text-dark-primary font-label text-label-lg transition-colors hover:bg-dark-primary hover:text-dark-on-primary">Facebook</a>
+        </div>
       </section>
 
       <!-- VIEW 5: ĐĂNG NHẬP / ĐĂNG KÝ -->
@@ -686,21 +710,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </form>
 
-          <!-- Registration Success Result Card -->
-          <div id="reg-result-card" class="hidden rounded bg-dark-surface-container-lowest border border-dark-primary/60 p-gutter-md flex flex-col gap-gutter-sm">
-            <p class="font-label text-label-sm text-dark-tertiary uppercase" data-design-text-token="label-sm">Đây là web test — Tài khoản cấp tự động</p>
-            <div class="flex items-center justify-between">
-              <span class="font-body text-body-md text-dark-on-surface-variant">Tên tài khoản:</span>
-              <span id="reg-generated-id" class="font-mono text-mono-md text-dark-primary tabular-nums">001</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="font-body text-body-md text-dark-on-surface-variant">Mật khẩu (4 số):</span>
-              <span id="reg-generated-pin" class="font-mono text-mono-md text-dark-primary tabular-nums">0000</span>
-            </div>
-            <button type="button" onclick="autoFillRegisteredLogin()" class="mt-gutter-xs w-full py-gutter-xs rounded bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-lg">
-              <span data-design-text-token="label-lg">Đăng nhập ngay với tài khoản này</span>
-            </button>
-          </div>
+ 
         </div>
       </section>
 
@@ -771,33 +781,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p id="profile-role-badge" class="font-mono text-label-sm text-dark-outline" data-design-text-token="label-sm">Tài khoản sinh viên</p>
             </div>
           </div>
-
+          <div class="flex flex-col gap-gutter-sm border-t border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-dark-on-surface">
+            <p>Mã sinh viên: <span id="info-seq-code" class="font-mono text-dark-primary"></span></p>
+            <p>Tên hiển thị: <span id="info-display-name"></span></p>
+            <p>Email: <span id="info-email"></span></p>
+            <p>Vai trò: <span id="info-role"></span></p>
+          </div>
           <label class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant/50 text-dark-on-surface cursor-pointer hover:border-dark-primary hover:text-dark-primary transition-colors">
             <span class="material-symbols-outlined text-[18px]">photo_camera</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Thay đổi Avatar</span>
             <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
           </label>
 
-          <form class="flex flex-col gap-gutter-md border-t border-dark-outline-variant/30 pt-gutter-md" onsubmit="handleSaveProfile(event)">
+                    <form id="profile-name-form" onsubmit="handleSaveProfile(event)" class="flex flex-col gap-gutter-md border-t border-dark-outline-variant/30 pt-gutter-md">
             <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Đổi tên đăng nhập</span>
-              <input id="edit-username-input" type="text" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+              <span class="font-label text-label-lg text-dark-on-surface">Tên đăng nhập (tên hiển thị)</span>
+              <input id="edit-displayname-input" type="text" required minlength="2" maxlength="100" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus:outline-none">
             </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Đổi tên hiển thị</span>
-              <input id="edit-displayname-input" type="text" required class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
-            </label>
-
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Đổi thông tin giới thiệu</span>
-              <textarea id="edit-bio-input" rows="2" placeholder="Giới thiệu ngắn về bạn..." class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none"></textarea>
-            </label>
-
-            <p id="profile-save-msg" class="hidden font-body text-body-md text-success"></p>
-
+            <p id="profile-save-msg" class="hidden font-body text-body-md"></p>
             <button type="submit" class="w-full py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
-              <span data-design-text-token="label-lg">Lưu thông tin tài khoản</span>
+              <span data-design-text-token="label-lg">Lưu tên</span>
             </button>
           </form>
             
@@ -1099,7 +1102,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const regForm = document.getElementById('register-form');
       const loginBtn = document.getElementById('tab-login-btn');
       const regBtn = document.getElementById('tab-register-btn');
-      document.getElementById('reg-result-card').classList.add('hidden');
       document.getElementById('login-error').classList.add('hidden');
 
       if (tab === 'login') {
@@ -1146,23 +1148,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
 
-        lastRegisteredCreds = { id: res.seq_code, pin: '' };
-        document.getElementById('reg-generated-id').textContent = res.seq_code;
-        document.getElementById('reg-generated-pin').textContent = '(dùng mật khẩu bạn vừa đặt)';
-        document.getElementById('reg-result-card').classList.remove('hidden');
+                alert('Đăng ký thành công. Mã sinh viên của bạn là ' + res.seq_code + '. Hãy đăng nhập bằng mã này và mật khẩu bạn vừa đặt.');
         e.target.reset();
+        switchAuthTab('login');
+        document.getElementById('login-username').value = res.seq_code;
       } catch (err) {
         alert('Không thể kết nối tới máy chủ (auth.php).');
       }
     }
-
-    function autoFillRegisteredLogin() {
-      if (!lastRegisteredCreds) return;
-      switchAuthTab('login');
-      document.getElementById('login-username').value = lastRegisteredCreds.id;
-      document.getElementById('login-password').value = lastRegisteredCreds.pin;
-    }
-
     function isSupremeId(id) {
       return adminAccounts.some((a) => a.id === id && a.isSupremeAdmin);
     }
@@ -1288,46 +1281,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // Chỉ hoạt động khi có đăng nhập thật ở auth.php, hiện tại là khung chờ
-    function renderProfile() {
+            function renderProfile() {
       if (!currentUser) return;
+      const badge = currentUser.isSupremeAdmin ? 'Admin Tối Cao' : (currentUser.isAdmin ? 'Quản trị viên (Admin)' : 'Tài khoản sinh viên');
       document.getElementById('profile-username-display').textContent = currentUser.name;
-      document.getElementById('profile-role-badge').textContent = currentUser.isSupremeAdmin ? 'Admin Tối Cao' : (currentUser.isAdmin ? 'Quản trị viên (Admin)' : 'Tài khoản sinh viên thử nghiệm');
-      document.getElementById('edit-username-input').value = currentUser.id;
+      document.getElementById('profile-role-badge').textContent = badge;
+      document.getElementById('info-seq-code').textContent = currentUser.id;
+      document.getElementById('info-display-name').textContent = currentUser.name;
+      document.getElementById('info-email').textContent = currentUser.email || '';
+      document.getElementById('info-role').textContent = badge;
       document.getElementById('edit-displayname-input').value = currentUser.name;
-      document.getElementById('edit-bio-input').value = currentUser.bio || '';
-      document.getElementById('profile-save-msg').classList.add('hidden');
     }
 
-    function handleSaveProfile(e) {
+    async function handleSaveProfile(e) {
       e.preventDefault();
-      if (!currentUser) return;
-      const newUsername = document.getElementById('edit-username-input').value.trim();
-      const newDisplay = document.getElementById('edit-displayname-input').value.trim();
-      const newBio = document.getElementById('edit-bio-input').value.trim();
-
-      if (newUsername) currentUser.id = newUsername;
-      if (newDisplay) currentUser.name = newDisplay;
-      currentUser.bio = newBio;
-      syncAuthUI();
-      renderProfile();
       const msg = document.getElementById('profile-save-msg');
-      msg.textContent = 'Đã cập nhật thông tin tài khoản.';
-      msg.classList.remove('hidden');
-    }
-    async function handleChangePassword(e) {
-      e.preventDefault();
-      const msg = document.getElementById('password-save-msg');
+      const name = document.getElementById('edit-displayname-input').value.trim();
       const fd = new FormData();
-      fd.append('old_password', document.getElementById('old-password-input').value);
-      fd.append('new_password', document.getElementById('new-password-input').value);
-      fd.append('confirm_password', document.getElementById('confirm-password-input').value);
+      fd.append('action', 'update_profile');
+      fd.append('display_name', name);
       fd.append('csrf_token', await getCsrfToken());
-
-      const data = await apiCall('auth.php?action=change_password', { method: 'POST', body: fd });
-      msg.textContent = data.msg || 'Đổi mật khẩu thất bại.';
-      msg.className = 'font-body text-body-md ' + (data.ok ? 'text-success' : 'text-dark-error');
+      const d = await apiCall('auth.php?action=update_profile', { method: 'POST', body: fd });
+      msg.textContent = d.msg || 'Không lưu được.';
+      msg.className = 'font-body text-body-md ' + (d.ok ? 'text-success' : 'text-dark-error');
       msg.classList.remove('hidden');
-      if (data.ok) e.target.reset();
+      if (d.ok) {
+        await restoreSession();
+        renderProfile();
+      }
     }
     function handleAvatarUpload(e) {
       const file = e.target.files[0];
@@ -1349,6 +1330,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     async function getCsrfToken() {
       const d = await apiCall('auth.php?action=csrf');
       return d.csrf_token || d.token || '';
+    }
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById('contact-form');
+      const info = document.getElementById('contact-msg');
+      const btn = form.querySelector('button[type="submit"]');
+      const fd = new FormData();
+      fd.append('action', 'send');
+      fd.append('name', document.getElementById('contact-name').value);
+      fd.append('email', document.getElementById('contact-email').value);
+      fd.append('message', document.getElementById('contact-message').value);
+      btn.disabled = true;
+      info.textContent = 'Đang gửi...';
+      fd.append('csrf_token', await getCsrfToken());
+      const d = await apiCall('contact.php', { method: 'POST', body: fd });
+      btn.disabled = false;
+      info.textContent = d.msg || (d.ok ? 'Đã gửi.' : 'Gửi thất bại.');
+      info.style.color = d.ok ? '' : '#ffb4ab';
+      if (d.ok) form.reset();
     }
 
         async function renderShop() {
@@ -2222,6 +2222,7 @@ async function restoreSession() {
       currentUser = {
         id: res.seq_code,
         name: res.display_name || res.seq_code,
+        email: res.email || '',
         isAdmin: res.role === 'admin',
         isSupremeAdmin: false
       };
