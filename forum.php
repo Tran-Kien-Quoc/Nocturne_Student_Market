@@ -1,5 +1,5 @@
 <?php
-// forum.php - Như (feature/forum)
+// forum.php - Đoàn Trúc Như (feature/forum)
 
 declare(strict_types=1);
 
@@ -27,34 +27,35 @@ function respond_json(bool $ok, string $msg, array $extra = [], int $statusCode 
 }
 
 /**
- * Lấy mã người dùng hiện tại từ session (nếu đã đăng nhập) hoặc tham số đầu vào.
- * Hỗ trợ linh hoạt nhiều key session phổ biến trong đồ án sinh viên.
+ * Lấy mã người dùng hiện tại từ session do auth.php tạo.
  */
-function resolve_current_user_code(array $input = []): string
+function resolve_current_user_code(): string
 {
-    $sessionKeys = ['seq_code', 'user_code', 'student_code', 'code'];
-    foreach ($sessionKeys as $k) {
-        if (!empty($_SESSION[$k]) && is_string($_SESSION[$k])) {
-            return trim($_SESSION[$k]);
-        }
-    }
-
-    if (!empty($_SESSION['user']) && is_array($_SESSION['user'])) {
-        foreach ($sessionKeys as $k) {
-            if (!empty($_SESSION['user'][$k]) && is_string($_SESSION['user'][$k])) {
-                return trim($_SESSION['user'][$k]);
-            }
-        }
-    }
-
-    $paramKeys = ['author_code', 'user_code', 'sender_code', 'seq_code'];
-    foreach ($paramKeys as $k) {
-        if (!empty($input[$k]) && is_string($input[$k])) {
-            return trim($input[$k]);
-        }
+    if (!empty($_SESSION['user']['seq_code']) && is_string($_SESSION['user']['seq_code'])) {
+        return trim($_SESSION['user']['seq_code']);
     }
 
     return '';
+}
+
+/**
+ * Kiểm tra CSRF token cho các action POST.
+ */
+function verify_csrf_token(array $input): void
+{
+    $sessionToken = $_SESSION['csrf_token'] ?? '';
+    $requestToken = isset($input['csrf_token']) && is_string($input['csrf_token'])
+        ? $input['csrf_token']
+        : '';
+
+    if (
+        !is_string($sessionToken)
+        || $sessionToken === ''
+        || $requestToken === ''
+        || !hash_equals($sessionToken, $requestToken)
+    ) {
+        respond_json(false, 'CSRF token không hợp lệ hoặc đã hết hạn.', [], 403);
+    }
 }
 
 /**
@@ -177,8 +178,9 @@ try {
                     COALESCE(u.role, "student") AS author_role,
                     t.title,
                     t.body,
-                    t.image_data,
                     t.created_at,
+                    t.is_pinned,
+                    t.is_hidden,
                     (SELECT COUNT(*) FROM forum_comments c WHERE c.topic_id = t.id) AS comment_count
                 FROM forum_topics t
                 LEFT JOIN users u ON u.seq_code = t.author_code
@@ -186,11 +188,21 @@ try {
             $params = [];
 
             if ($keyword !== '') {
-                $sql .= ' WHERE t.title LIKE :kw OR t.body LIKE :kw OR t.author_code LIKE :kw ';
-                $params[':kw'] = '%' . $keyword . '%';
+                $kwValue = '%' . $keyword . '%';
+                $sql .= ' WHERE (t.title LIKE :kw1 OR t.body LIKE :kw2 OR t.author_code LIKE :kw3) ';
+                $params[':kw1'] = $kwValue;
+                $params[':kw2'] = $kwValue;
+                $params[':kw3'] = $kwValue;
             }
-
-            $sql .= ' ORDER BY t.created_at DESC, t.id DESC LIMIT :limit OFFSET :offset';
+    
+             $me = resolve_current_user_code();
+            $roleCheck = $pdo->prepare('SELECT role FROM users WHERE seq_code = :code LIMIT 1');
+            $roleCheck->execute([':code' => $me]);
+            $viewerIsAdmin = $me !== '' && $roleCheck->fetchColumn() === 'admin';
+            if (!$viewerIsAdmin) {
+                $sql .= $keyword !== '' ? ' AND t.is_hidden = 0 ' : ' WHERE t.is_hidden = 0 ';
+            }
+            $sql .= ' ORDER BY t.is_pinned DESC, t.created_at DESC, t.id DESC LIMIT :limit OFFSET :offset';
 
             $stmt = $pdo->prepare($sql);
             foreach ($params as $k => $v) {
@@ -265,14 +277,17 @@ try {
                 respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
             }
 
-            $authorCode = resolve_current_user_code($input);
+            verify_csrf_token($input);
+
+            $authorCode = resolve_current_user_code();
+            if ($authorCode === '') {
+                respond_json(false, 'Vui lòng đăng nhập để đăng chủ đề.', [], 401);
+            }
+
             $title = isset($input['title']) && is_string($input['title']) ? trim($input['title']) : '';
             $body = isset($input['body']) && is_string($input['body']) ? trim($input['body']) : '';
             $imageData = extract_image_data($input);
 
-            if ($authorCode === '') {
-                respond_json(false, 'Vui lòng đăng nhập hoặc cung cấp mã người đăng.', [], 401);
-            }
             if (!user_exists($pdo, $authorCode)) {
                 respond_json(false, 'Tài khoản người đăng không tồn tại.', [], 400);
             }
@@ -308,13 +323,16 @@ try {
                 respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
             }
 
-            $authorCode = resolve_current_user_code($input);
+            verify_csrf_token($input);
+
+            $authorCode = resolve_current_user_code();
+            if ($authorCode === '') {
+                respond_json(false, 'Vui lòng đăng nhập để gửi bình luận.', [], 401);
+            }
+
             $topicId = isset($input['topic_id']) ? (int) $input['topic_id'] : 0;
             $body = isset($input['body']) && is_string($input['body']) ? trim($input['body']) : '';
 
-            if ($authorCode === '') {
-                respond_json(false, 'Vui lòng đăng nhập hoặc cung cấp mã người bình luận.', [], 401);
-            }
             if (!user_exists($pdo, $authorCode)) {
                 respond_json(false, 'Tài khoản người bình luận không tồn tại.', [], 400);
             }
@@ -342,7 +360,22 @@ try {
             ]);
 
             $commentId = (int) $pdo->lastInsertId();
-
+            $ownerStmt = $pdo->prepare('SELECT author_code FROM forum_topics WHERE id = :id LIMIT 1');
+            $ownerStmt->execute([':id' => $topicId]);
+            $topicOwner = (string) $ownerStmt->fetchColumn();
+            if ($topicOwner !== '' && $topicOwner !== $authorCode) {
+                $notifStmt = $pdo->prepare('
+                    INSERT INTO notifications (user_code, type, topic_id, comment_id, peer_code, message, created_at)
+                    VALUES (:user_code, "comment", :topic_id, :comment_id, :peer_code, :message, NOW())
+                ');
+                $notifStmt->execute([
+                    ':user_code'  => $topicOwner,
+                    ':topic_id'   => $topicId,
+                    ':comment_id' => $commentId,
+                    ':peer_code'  => $authorCode,
+                    ':message'    => 'đã bình luận trong chủ đề của bạn',
+                ]);
+            }
             respond_json(true, 'Gửi bình luận thành công.', [
                 'comment_id' => $commentId,
                 'id'         => $commentId,
@@ -381,20 +414,48 @@ try {
         }
 
         // 6. Gửi tin nhắn riêng giữa hai người
+                    case 'toggle_pin': {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
+            }
+            verify_csrf_token($input);
+            $authorCode = resolve_current_user_code();
+            if ($authorCode === '') {
+                respond_json(false, 'Vui lòng đăng nhập.', [], 401);
+            }
+            $roleStmt = $pdo->prepare('SELECT role FROM users WHERE seq_code = :code LIMIT 1');
+            $roleStmt->execute([':code' => $authorCode]);
+            if ($roleStmt->fetchColumn() !== 'admin') {
+                respond_json(false, 'Chỉ quản trị viên mới được ghim chủ đề.', [], 403);
+            }
+            $topicId = isset($input['topic_id']) ? (int) $input['topic_id'] : 0;
+            if ($topicId <= 0) {
+                respond_json(false, 'Mã chủ đề không hợp lệ.', [], 400);
+            }
+            $stmt = $pdo->prepare('UPDATE forum_topics SET is_pinned = 1 - is_pinned WHERE id = :id');
+            $stmt->execute([':id' => $topicId]);
+            if ($stmt->rowCount() === 0) {
+                respond_json(false, 'Không tìm thấy chủ đề.', [], 404);
+            }
+            respond_json(true, 'Đã cập nhật ghim chủ đề.');
+        }
         case 'send_message': {
             if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                 respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
             }
 
-            $senderCode = resolve_current_user_code($input);
+            verify_csrf_token($input);
+
+            $senderCode = resolve_current_user_code();
+            if ($senderCode === '') {
+                respond_json(false, 'Vui lòng đăng nhập để gửi tin nhắn.', [], 401);
+            }
+
             $receiverCode = isset($input['receiver_code']) && is_string($input['receiver_code'])
                 ? trim($input['receiver_code'])
                 : '';
             $body = isset($input['body']) && is_string($input['body']) ? trim($input['body']) : '';
 
-            if ($senderCode === '') {
-                respond_json(false, 'Vui lòng đăng nhập hoặc cung cấp mã người gửi.', [], 401);
-            }
             if ($receiverCode === '') {
                 respond_json(false, 'Vui lòng chọn người nhận tin nhắn.', [], 400);
             }
@@ -419,7 +480,15 @@ try {
             ]);
 
             $msgId = (int) $pdo->lastInsertId();
-
+            $notifStmt = $pdo->prepare('
+                INSERT INTO notifications (user_code, type, topic_id, comment_id, peer_code, message, created_at)
+                VALUES (:user_code, "message", NULL, NULL, :peer_code, :message, NOW())
+            ');
+            $notifStmt->execute([
+                ':user_code' => $receiverCode,
+                ':peer_code' => $senderCode,
+                ':message'   => 'đã nhắn tin riêng cho bạn',
+            ]);
             respond_json(true, 'Gửi tin nhắn thành công.', [
                 'message_id' => $msgId,
                 'id'         => $msgId,
@@ -428,14 +497,18 @@ try {
 
         // 7. Lấy lịch sử chat riêng giữa hai người
         case 'get_messages': {
-            $currentCode = resolve_current_user_code($input);
+            $currentCode = resolve_current_user_code();
+            if ($currentCode === '') {
+                respond_json(false, 'Vui lòng đăng nhập để xem tin nhắn.', [], 401);
+            }
+
             $otherCode = isset($input['with_code']) && is_string($input['with_code'])
                 ? trim($input['with_code'])
                 : (isset($input['receiver_code']) && is_string($input['receiver_code'])
                     ? trim($input['receiver_code'])
                     : '');
 
-            if ($currentCode === '' || $otherCode === '') {
+            if ($otherCode === '') {
                 respond_json(false, 'Thiếu thông tin người dùng để tải cuộc trò chuyện.', [], 400);
             }
 
@@ -451,16 +524,21 @@ try {
                 FROM private_messages pm
                 LEFT JOIN users us ON us.seq_code = pm.sender_code
                 LEFT JOIN users ur ON ur.seq_code = pm.receiver_code
-                WHERE (pm.sender_code = :u1 AND pm.receiver_code = :u2)
-                   OR (pm.sender_code = :u2 AND pm.receiver_code = :u1)
+                WHERE (pm.sender_code = :u1a AND pm.receiver_code = :u2a)
+                   OR (pm.sender_code = :u2b AND pm.receiver_code = :u1b)
                 ORDER BY pm.created_at ASC, pm.id ASC
             ');
             $stmt->execute([
-                ':u1' => $currentCode,
-                ':u2' => $otherCode,
+                ':u1a' => $currentCode,
+                ':u2a' => $otherCode,
+                ':u2b' => $otherCode,
+                ':u1b' => $currentCode,
             ]);
             $messages = $stmt->fetchAll();
-
+            $readStmt = $pdo->prepare('UPDATE private_messages SET is_read = 1 WHERE receiver_code = :me AND sender_code = :peer AND is_read = 0');
+            $readStmt->execute([':me' => $currentCode, ':peer' => $otherCode]);
+            $notifReadStmt = $pdo->prepare('UPDATE notifications SET is_read = 1 WHERE user_code = :me AND type = "message" AND peer_code = :peer AND is_read = 0');
+            $notifReadStmt->execute([':me' => $currentCode, ':peer' => $otherCode]);
             respond_json(true, 'Lấy tin nhắn thành công.', [
                 'messages' => $messages,
                 'count' => count($messages),
@@ -468,16 +546,65 @@ try {
         }
 
         // 8. Lấy danh sách người dùng để bắt đầu chat riêng
+                    case 'notif_list': {
+            $me = resolve_current_user_code();
+            if ($me === '') {
+                respond_json(false, 'Vui lòng đăng nhập.', [], 401);
+            }
+            $stmt = $pdo->prepare('
+                SELECT n.id, n.type, n.topic_id, n.comment_id, n.peer_code, n.message, n.is_read, n.created_at,
+                       COALESCE(u.display_name, n.peer_code) AS peer_name
+                FROM notifications n
+                LEFT JOIN users u ON u.seq_code = n.peer_code
+                WHERE n.user_code = :me
+                ORDER BY n.created_at DESC, n.id DESC
+                LIMIT 30
+            ');
+            $stmt->execute([':me' => $me]);
+            $items = $stmt->fetchAll();
+            $countStmt = $pdo->prepare('SELECT COUNT(*) FROM notifications WHERE user_code = :me AND is_read = 0');
+            $countStmt->execute([':me' => $me]);
+            respond_json(true, 'Lấy thông báo thành công.', [
+                'items'  => $items,
+                'unread' => (int) $countStmt->fetchColumn(),
+            ]);
+        }
+
+        case 'notif_read': {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
+            }
+            verify_csrf_token($input);
+            $me = resolve_current_user_code();
+            if ($me === '') {
+                respond_json(false, 'Vui lòng đăng nhập.', [], 401);
+            }
+            $id = isset($input['id']) ? (int) $input['id'] : 0;
+            if ($id > 0) {
+                $stmt = $pdo->prepare('UPDATE notifications SET is_read = 1 WHERE id = :id AND user_code = :me');
+                $stmt->execute([':id' => $id, ':me' => $me]);
+            } else {
+                $stmt = $pdo->prepare('UPDATE notifications SET is_read = 1 WHERE user_code = :me');
+                $stmt->execute([':me' => $me]);
+            }
+            respond_json(true, 'Đã đánh dấu đã đọc.');
+        }
         case 'list_chat_users': {
-            $currentCode = resolve_current_user_code($input);
+            $currentCode = resolve_current_user_code();
+            if ($currentCode === '') {
+                respond_json(false, 'Vui lòng đăng nhập để xem danh sách người dùng.', [], 401);
+            }
 
             $stmt = $pdo->prepare('
                 SELECT seq_code, display_name, role
                 FROM users
-                WHERE (:current_code = "" OR seq_code <> :current_code)
+                WHERE (:cur1 = "" OR seq_code <> :cur2)
                 ORDER BY display_name ASC, seq_code ASC
             ');
-            $stmt->execute([':current_code' => $currentCode]);
+            $stmt->execute([
+                ':cur1' => $currentCode,
+                ':cur2' => $currentCode,
+            ]);
             $users = $stmt->fetchAll();
 
             respond_json(true, 'Lấy danh sách người dùng thành công.', [
@@ -485,7 +612,92 @@ try {
                 'count' => count($users),
             ]);
         }
+        case 'delete_topic': {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
+            }
+            verify_csrf_token($input);
+            $me = resolve_current_user_code();
+            if ($me === '') {
+                respond_json(false, 'Vui lòng đăng nhập.', [], 401);
+            }
+            $topicId = isset($input['topic_id']) ? (int) $input['topic_id'] : 0;
+            if ($topicId <= 0) {
+                respond_json(false, 'Mã chủ đề không hợp lệ.', [], 400);
+            }
+            $ownerStmt = $pdo->prepare('SELECT author_code FROM forum_topics WHERE id = :id LIMIT 1');
+            $ownerStmt->execute([':id' => $topicId]);
+            $owner = $ownerStmt->fetchColumn();
+            if ($owner === false) {
+                respond_json(false, 'Không tìm thấy chủ đề.', [], 404);
+            }
+            $roleStmt = $pdo->prepare('SELECT role FROM users WHERE seq_code = :code LIMIT 1');
+            $roleStmt->execute([':code' => $me]);
+            $isAdmin = $roleStmt->fetchColumn() === 'admin';
+            if ($owner !== $me && !$isAdmin) {
+                respond_json(false, 'Bạn không có quyền xóa chủ đề này.', [], 403);
+            }
+            $pdo->beginTransaction();
+            $pdo->prepare('DELETE FROM notifications WHERE topic_id = :id')->execute([':id' => $topicId]);
+            $pdo->prepare('DELETE FROM forum_comments WHERE topic_id = :id')->execute([':id' => $topicId]);
+            $pdo->prepare('DELETE FROM forum_topics WHERE id = :id')->execute([':id' => $topicId]);
+            $pdo->commit();
+            respond_json(true, 'Đã xóa chủ đề.');
+        }
 
+        case 'delete_comment': {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
+            }
+            verify_csrf_token($input);
+            $me = resolve_current_user_code();
+            if ($me === '') {
+                respond_json(false, 'Vui lòng đăng nhập.', [], 401);
+            }
+            $commentId = isset($input['comment_id']) ? (int) $input['comment_id'] : 0;
+            if ($commentId <= 0) {
+                respond_json(false, 'Mã bình luận không hợp lệ.', [], 400);
+            }
+            $ownerStmt = $pdo->prepare('SELECT author_code FROM forum_comments WHERE id = :id LIMIT 1');
+            $ownerStmt->execute([':id' => $commentId]);
+            $owner = $ownerStmt->fetchColumn();
+            if ($owner === false) {
+                respond_json(false, 'Không tìm thấy bình luận.', [], 404);
+            }
+            $roleStmt = $pdo->prepare('SELECT role FROM users WHERE seq_code = :code LIMIT 1');
+            $roleStmt->execute([':code' => $me]);
+            $isAdmin = $roleStmt->fetchColumn() === 'admin';
+            if ($owner !== $me && !$isAdmin) {
+                respond_json(false, 'Bạn không có quyền xóa bình luận này.', [], 403);
+            }
+            $pdo->prepare('DELETE FROM forum_comments WHERE id = :id')->execute([':id' => $commentId]);
+            respond_json(true, 'Đã xóa bình luận.');
+        }
+                    case 'toggle_hide': {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                respond_json(false, 'Phương thức yêu cầu không hợp lệ.', [], 405);
+            }
+            verify_csrf_token($input);
+            $me = resolve_current_user_code();
+            if ($me === '') {
+                respond_json(false, 'Vui lòng đăng nhập.', [], 401);
+            }
+            $roleStmt = $pdo->prepare('SELECT role FROM users WHERE seq_code = :code LIMIT 1');
+            $roleStmt->execute([':code' => $me]);
+            if ($roleStmt->fetchColumn() !== 'admin') {
+                respond_json(false, 'Chỉ quản trị viên mới được ẩn chủ đề.', [], 403);
+            }
+            $topicId = isset($input['topic_id']) ? (int) $input['topic_id'] : 0;
+            if ($topicId <= 0) {
+                respond_json(false, 'Mã chủ đề không hợp lệ.', [], 400);
+            }
+            $stmt = $pdo->prepare('UPDATE forum_topics SET is_hidden = 1 - is_hidden WHERE id = :id');
+            $stmt->execute([':id' => $topicId]);
+            if ($stmt->rowCount() === 0) {
+                respond_json(false, 'Không tìm thấy chủ đề.', [], 404);
+            }
+            respond_json(true, 'Đã cập nhật trạng thái ẩn/hiện chủ đề.');
+        }
         default:
             respond_json(false, 'Action không được hỗ trợ.', [], 400);
     }
