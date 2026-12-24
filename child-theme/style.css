@@ -1,0 +1,361 @@
+/*
+Theme Name: Moew Shop Child
+Theme URI: https://moewdauroi.id.vn/
+Description: Child theme tùy biến giao diện cho cửa hàng phụ kiện mèo Moew Shop (kế thừa từ Astra).
+Author: Lâm
+Author URI: https://moewdauroi.id.vn/
+Template: astra
+Version: 1.0.0
+Text Domain: moew-shop-child
+*/
+
+/* =========================================================
+   1. BẢNG MÀU & BIẾN DÙNG CHUNG CHO MOEW SHOP
+   ========================================================= */
+:root {
+	--ms-primary: #f27438;       /* Cam ấm nổi bật cho nút & điểm nhấn */
+	--ms-primary-dark: #d95d24;  /* Cam đậm khi rê chuột */
+	--ms-bg: #fff9f2;            /* Nền kem dịu mắt */
+	--ms-surface: #ffffff;       /* Nền thẻ sản phẩm / header */
+	--ms-text: #2d2622;          /* Chữ nâu đậm dễ đọc */
+	--ms-muted: #6f655e;         /* Chữ phụ */
+	--ms-border: #f1e3d6;        /* Viền nhẹ */
+	--ms-radius: 14px;           /* Bo góc hiện đại */
+	--ms-shadow: 0 6px 18px rgba(45, 38, 34, 0.06);
+	--ms-shadow-hover: 0 12px 26px rgba(242, 116, 56, 0.16);
+}
+
+/* Nền tổng thể & chống tràn ngang trên điện thoại */
+html,
+body {
+	overflow-x: hidden;
+}
+
+body {
+	background-color: var(--ms-bg);
+	color: var(--ms-text);
+}
+
+/* =========================================================
+   2. HEADER & THANH MENU CHÍNH
+   ========================================================= */
+.site-header .main-header-bar,
+.ast-primary-header-bar {
+	background-color: var(--ms-surface);
+	border-bottom: 2px solid var(--ms-border);
+	box-shadow: 0 2px 10px rgba(45, 38, 34, 0.04);
+}
+
+.site-title a,
+.site-title a:visited {
+	color: var(--ms-primary);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.main-header-menu .menu-item > .menu-link {
+	color: var(--ms-text);
+	font-weight: 600;
+	transition: color 0.2s ease;
+}
+
+.main-header-menu .menu-item > .menu-link:hover,
+.main-header-menu .current-menu-item > .menu-link,
+.main-header-menu .current_page_item > .menu-link {
+	color: var(--ms-primary);
+}
+
+/* Nút mở menu trên điện thoại */
+.ast-mobile-menu-trigger-minimal,
+.ast-mobile-menu-trigger-outline,
+.ast-mobile-menu-trigger-fill {
+	color: var(--ms-primary);
+	border-color: var(--ms-primary);
+}
+
+/* =========================================================
+   3. TIÊU ĐỀ TRANG CỬA HÀNG & BREADCRUMB
+   ========================================================= */
+.woocommerce-breadcrumb {
+	color: var(--ms-muted);
+	font-size: 0.92rem;
+}
+
+.woocommerce-products-header__title,
+.entry-title {
+	color: var(--ms-text);
+	font-weight: 800;
+	position: relative;
+}
+
+.woocommerce-products-header__title::after {
+	content: "";
+	display: block;
+	width: 56px;
+	height: 4px;
+	background: var(--ms-primary);
+	border-radius: 999px;
+	margin-top: 8px;
+}
+
+/* Ô sắp xếp sản phẩm */
+.woocommerce-ordering select {
+	border: 1px solid var(--ms-border);
+	border-radius: 10px;
+	padding: 8px 14px;
+	background-color: var(--ms-surface);
+	color: var(--ms-text);
+}
+
+/* =========================================================
+   4. THẺ SẢN PHẨM WOOCOMMERCE (ĐỀU ĐẸP & NỔI BẬT)
+   ========================================================= */
+.woocommerce ul.products li.product {
+	background-color: var(--ms-surface);
+	border: 1px solid var(--ms-border);
+	border-radius: var(--ms-radius);
+	padding: 14px;
+	box-shadow: var(--ms-shadow);
+	display: flex;
+	flex-direction: column;
+	transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.woocommerce ul.products li.product:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--ms-shadow-hover);
+	border-color: #f7c7ad;
+}
+
+/* Ảnh sản phẩm vuông đồng đều, không méo, không vỡ khung */
+.woocommerce ul.products li.product .astra-shop-thumbnail-wrap {
+	border-radius: 10px;
+	overflow: hidden;
+	margin-bottom: 12px;
+	background-color: #f9f3ec;
+}
+
+.woocommerce ul.products li.product a img {
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	margin: 0;
+	transition: transform 0.3s ease;
+}
+
+.woocommerce ul.products li.product:hover a img {
+	transform: scale(1.04);
+}
+
+.woocommerce ul.products li.product .astra-shop-summary-wrap {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+}
+
+/* Nhãn danh mục nhỏ phía trên tên */
+.woocommerce ul.products li.product .ast-woo-product-category {
+	color: var(--ms-muted);
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-bottom: 4px;
+}
+
+/* Tên sản phẩm */
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	color: var(--ms-text);
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.4;
+	margin-bottom: 8px;
+}
+
+/* Giá sản phẩm */
+.woocommerce ul.products li.product .price,
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	color: var(--ms-primary-dark);
+	font-weight: 800;
+	font-size: 1.05rem;
+}
+
+/* =========================================================
+   5. NÚT BẤM CHUNG & NÚT THÊM VÀO GIỎ HÀNG
+   ========================================================= */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.wp-block-button__link,
+.ast-button {
+	background-color: var(--ms-primary);
+	color: #ffffff;
+	border: none;
+	border-radius: 999px;
+	font-weight: 700;
+	padding: 10px 18px;
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.wp-block-button__link:hover,
+.ast-button:hover {
+	background-color: var(--ms-primary-dark);
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+/* Đẩy nút trong thẻ sản phẩm xuống cùng một hàng ngang */
+.woocommerce ul.products li.product .button {
+	margin-top: auto;
+	text-align: center;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* Huy hiệu giảm giá (Sale) */
+.woocommerce span.onsale {
+	background-color: var(--ms-primary);
+	color: #ffffff;
+	font-weight: 700;
+	border-radius: 999px;
+}
+
+/* =========================================================
+   6. BÀI VIẾT BLOG & TRANG NỘI DUNG
+   ========================================================= */
+.ast-article-single,
+.ast-article-post {
+	background-color: var(--ms-surface);
+	border: 1px solid var(--ms-border);
+	border-radius: var(--ms-radius);
+	padding: 24px;
+	box-shadow: var(--ms-shadow);
+}
+
+.ast-article-post .entry-title a:hover {
+	color: var(--ms-primary);
+}
+
+/* =========================================================
+   7. CHÂN TRANG (FOOTER)
+   ========================================================= */
+.site-footer,
+.site-primary-footer-wrap,
+.site-below-footer-wrap,
+.site-footer p,
+.site-footer .ast-footer-copyright,
+.site-footer .widget-title {
+	background-color: #2d2622;
+	color: #f4ebe2;
+}
+
+.site-footer p,
+.site-footer .ast-footer-copyright,
+.site-footer .widget-title {
+	background-color: transparent;
+}
+
+.site-footer a,
+.site-below-footer-wrap a {
+	color: #ffb894;
+}
+
+.site-footer a:hover,
+.site-below-footer-wrap a:hover {
+	color: #ffffff;
+}
+
+/* =========================================================
+   8. RESPONSIVE CHO MÁY TÍNH BẢNG & ĐIỆN THOẠI (KHÔNG VỠ)
+   ========================================================= */
+@media (max-width: 768px) {
+	.ast-container {
+		padding-left: 14px;
+		padding-right: 14px;
+	}
+
+	/* Lưới 2 cột gọn gàng trên điện thoại */
+	.woocommerce ul.products[class*="columns-"] {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.woocommerce ul.products[class*="columns-"]::before,
+	.woocommerce ul.products[class*="columns-"]::after {
+		display: none;
+	}
+
+	.woocommerce ul.products[class*="columns-"] li.product {
+		width: 100%;
+		margin: 0;
+		padding: 10px;
+		border-radius: 12px;
+	}
+
+	.woocommerce ul.products li.product .woocommerce-loop-product__title {
+		font-size: 0.92rem;
+	}
+
+	.woocommerce ul.products li.product .price {
+		font-size: 0.95rem;
+	}
+
+	.woocommerce ul.products li.product .button {
+		font-size: 0.85rem;
+		padding: 9px 10px;
+	}
+
+	.woocommerce-products-header__title,
+	.entry-title {
+		font-size: 1.55rem;
+	}
+
+	/* Sắp xếp & số kết quả không tràn ngang */
+	.woocommerce-result-count,
+	.woocommerce-ordering {
+		float: none;
+		width: 100%;
+		margin-bottom: 12px;
+	}
+
+	.woocommerce-ordering select {
+		width: 100%;
+	}
+
+	/* Khung bài viết blog gọn trên điện thoại */
+	.ast-article-single,
+	.ast-article-post {
+		padding: 16px;
+	}
+
+	/* Ảnh trong bài viết & bảng không tràn màn hình */
+	.entry-content img {
+		max-width: 100%;
+		height: auto;
+		border-radius: 10px;
+	}
+
+	.entry-content table,
+	.woocommerce table.shop_table {
+		display: block;
+		width: 100%;
+		overflow-x: auto;
+	}
+}
+
+/* Điện thoại màn hình rất nhỏ (<= 380px) */
+@media (max-width: 380px) {
+	.woocommerce ul.products[class*="columns-"] {
+		grid-template-columns: 1fr;
+	}
+}
